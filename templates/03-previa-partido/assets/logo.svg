@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <circle cx="120" cy="120" r="106" fill="#ffffff" stroke="#07194a" stroke-width="10"/>
+  <circle cx="120" cy="120" r="84" fill="none" stroke="#fff101" stroke-width="8"/>
+  <polygon points="120,58 148,98 136,152 104,152 92,98" fill="#07194a"/>
+  <text x="120" y="194" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="24" fill="#07194a">TU CLUB FC</text>
+</svg>

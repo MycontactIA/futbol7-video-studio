@@ -1,0 +1,1684 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{SERIES_NAME}} Ep. 09 — 5 errores que nos cuestan goles</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --royal-deep: {{PRIMARY_DEEP}};
+        --royal-mid: {{PRIMARY_MID}};
+        --royal-bright: {{PRIMARY_BRIGHT}};
+        --yellow: {{ACCENT_COLOR}};
+        --gold: #e0a340;
+        --red: {{DANGER_COLOR}};
+        --white: #ffffff;
+        --font-display: "Bebas Neue", sans-serif;
+        --font-ui: "Montserrat", sans-serif;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--royal-deep);
+        font-family: var(--font-ui);
+        color: var(--white);
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 22%, #1842a8 0%, #0b2468 48%, #061338 100%);
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+
+      /* ===== ATMOSPHERE ===== */
+      .stadium-glow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 680px 420px at 18% 8%, rgba(255, 241, 1, 0.16), transparent 70%),
+          radial-gradient(ellipse 720px 440px at 84% 10%, rgba(120, 170, 255, 0.26), transparent 70%),
+          radial-gradient(ellipse 900px 520px at 50% 96%, rgba(6, 15, 48, 0.92), transparent 72%);
+      }
+
+      .light-beam {
+        position: absolute;
+        top: -120px;
+        width: 340px;
+        height: 1150px;
+        pointer-events: none;
+        opacity: 0.12;
+        background: linear-gradient(180deg, rgba(255, 241, 1, 0.65) 0%, rgba(120, 180, 255, 0.15) 55%, transparent 100%);
+        transform-origin: top center;
+      }
+      #beam-left { left: 40px; }
+      #beam-right { right: 40px; }
+
+      .bokeh-layer, .snow-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .bokeh-dot { position: absolute; border-radius: 50%; filter: blur(18px); opacity: 0.25; }
+      .snowflake {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.88);
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
+      }
+
+      /* ===== HUD (CLEAN FLOATING CREST — HIDDEN ON ERRORS & OUTRO) ===== */
+      #hud {
+        position: absolute;
+        inset: auto;
+        top: 118px;
+        left: 56px;
+        right: 56px;
+        width: auto;
+        height: auto;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: none;
+        overflow: visible;
+      }
+
+      .hud-left { display: flex; flex-direction: column; gap: 8px; }
+
+      .brand-kicker {
+        display: inline-flex;
+        align-items: center;
+        width: fit-content;
+        background: var(--yellow);
+        color: var(--royal-deep);
+        font-family: var(--font-display);
+        font-size: 38px;
+        letter-spacing: 0.08em;
+        padding: 5px 18px 2px 18px;
+        border-radius: 9px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      }
+
+      .brand-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-ui);
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: #e8f0ff;
+        text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+      }
+      .brand-meta .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); }
+
+      .tricolor-bar {
+        display: flex;
+        width: 240px;
+        height: 7px;
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      }
+      .tricolor-bar span:nth-child(1) { flex: 2; background: var(--yellow); }
+      .tricolor-bar span:nth-child(2) { flex: 1; background: #1c56d9; }
+      .tricolor-bar span:nth-child(3) { flex: 1; background: var(--red); }
+
+      .crest-float { width: 176px; height: 150px; display: flex; align-items: center; justify-content: center; }
+      .crest-float img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        image-rendering: -webkit-optimize-contrast;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.52)) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.72));
+      }
+
+      /* ===== ACT 1: HOOK POSTER (0.00 - 4.46s) ===== */
+      #scene-hook { z-index: 12; }
+
+      .poster-pulse-ring {
+        position: absolute;
+        top: 500px;
+        left: 190px;
+        width: 700px;
+        height: 700px;
+        border-radius: 50%;
+        border: 5px solid rgba(255, 241, 1, 0.34);
+        box-shadow: 0 0 85px rgba(255, 241, 1, 0.18), inset 0 0 65px rgba(255, 241, 1, 0.1);
+        pointer-events: none;
+      }
+
+      .poster-bg-type {
+        position: absolute;
+        top: 298px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: var(--font-display);
+        font-size: 242px;
+        line-height: 0.86;
+        letter-spacing: 0.03em;
+        color: var(--white);
+        text-shadow: 0 18px 54px rgba(4, 12, 38, 0.8);
+        pointer-events: none;
+      }
+      .poster-bg-type .accent-line { color: var(--yellow); }
+
+      .duo-heroes {
+        position: absolute;
+        top: 505px;
+        left: 36px;
+        right: 36px;
+        height: 690px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 6px;
+        z-index: 8;
+      }
+
+      .hero-slot {
+        width: 495px;
+        height: 675px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+
+      .hero-slot img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 28px 46px rgba(4, 10, 34, 0.84));
+      }
+
+      .hook-badge-save {
+        position: absolute;
+        top: 970px;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        width: fit-content;
+        z-index: 16;
+        background: var(--red);
+        color: var(--white);
+        border: 5px solid var(--yellow);
+        font-family: var(--font-display);
+        font-size: 56px;
+        letter-spacing: 0.05em;
+        padding: 10px 34px 5px 34px;
+        border-radius: 16px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+      }
+
+      .player-tag {
+        position: absolute;
+        top: 1218px;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        width: fit-content;
+        z-index: 15;
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        background: #040d29;
+        border: 4px solid var(--yellow);
+        border-radius: 999px;
+        padding: 10px 32px 8px 32px;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.62);
+      }
+      .player-tag .num { font-family: var(--font-display); font-size: 46px; color: var(--yellow); line-height: 1; }
+      .player-tag .label { font-family: var(--font-display); font-size: 42px; color: var(--white); letter-spacing: 0.05em; line-height: 1; }
+
+      /* ===== ACT 2-6: 5 ERRORS -> PIXAR ACTION FIX STAGE (4.46 - 28.44s) ===== */
+      #scene-errors { z-index: 20; opacity: 0; }
+
+      .error-stage {
+        position: absolute;
+        top: 274px;
+        left: 48px;
+        width: 984px;
+        height: 1188px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      /* 1) Top 5-Step Progress Rail + Live Status */
+      .progress-bar-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        height: 76px;
+      }
+
+      .step-pills {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .step-dot {
+        width: 66px;
+        height: 66px;
+        border-radius: 16px;
+        background: rgba(4, 13, 41, 0.88);
+        border: 3px solid rgba(255, 255, 255, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 42px;
+        color: rgba(255, 255, 255, 0.52);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      }
+      .step-dot.is-error {
+        background: var(--red);
+        border-color: var(--white);
+        color: var(--white);
+        transform: scale(1.08);
+        box-shadow: 0 0 24px rgba(235, 31, 36, 0.7);
+      }
+      .step-dot.is-fix {
+        background: var(--yellow);
+        border-color: var(--white);
+        color: var(--royal-deep);
+        transform: scale(1.08);
+        box-shadow: 0 0 24px rgba(255, 241, 1, 0.65);
+      }
+      .step-dot.is-done {
+        background: #103b8c;
+        border-color: var(--yellow);
+        color: var(--yellow);
+      }
+
+      .state-pill {
+        flex: 1;
+        height: 66px;
+        border-radius: 16px;
+        background: var(--red);
+        border: 3.5px solid var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 44px;
+        letter-spacing: 0.06em;
+        color: var(--white);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      }
+      .state-pill.fix-mode {
+        background: var(--yellow);
+        border-color: var(--royal-deep);
+        color: var(--royal-deep);
+      }
+
+      /* 2) Headline Banner */
+      .err-headline-box {
+        background: #040d29;
+        border: 4px solid var(--red);
+        border-radius: 22px;
+        padding: 14px 26px 12px 26px;
+        text-align: center;
+        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58);
+      }
+      .err-headline-box.fix-mode { border-color: var(--yellow); }
+
+      .err-title-main {
+        font-family: var(--font-display);
+        font-size: 56px;
+        line-height: 0.98;
+        letter-spacing: 0.04em;
+        color: var(--white);
+      }
+      .err-title-sub {
+        margin-top: 4px;
+        font-family: var(--font-ui);
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        color: #ffd1d3;
+      }
+      .err-headline-box.fix-mode .err-title-sub { color: var(--yellow); }
+
+      /* 3) Animated Mini Tactical Pitch (392px tall) */
+      .mini-pitch-card {
+        position: relative;
+        width: 984px;
+        height: 392px;
+        border-radius: 28px;
+        overflow: hidden;
+        background: #0c3b27;
+        border: 4px solid rgba(255, 255, 255, 0.34);
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
+      }
+      .mini-pitch-card.err-glow { border-color: var(--red); }
+      .mini-pitch-card.fix-glow { border-color: var(--yellow); }
+
+      .mini-pitch-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* 4) BIG PIXAR ACTION HERO ARENA (540px tall) */
+      .hero-arena {
+        position: relative;
+        width: 984px;
+        height: 540px;
+        border-radius: 30px;
+        overflow: hidden;
+        background: radial-gradient(ellipse 640px 380px at 50% 62%, rgba(235, 31, 36, 0.28) 0%, rgba(7, 25, 74, 0.94) 72%);
+        border: 4px solid rgba(255, 255, 255, 0.26);
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.66);
+      }
+      .hero-arena.fix-mode {
+        background: radial-gradient(ellipse 680px 410px at 50% 58%, rgba(255, 241, 1, 0.28) 0%, rgba(14, 46, 130, 0.94) 68%, rgba(5, 16, 48, 0.98) 100%);
+        border-color: var(--yellow);
+      }
+
+      .arena-floor-glow {
+        position: absolute;
+        bottom: 36px;
+        left: 112px;
+        width: 760px;
+        height: 110px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(255, 241, 1, 0.35), transparent 72%);
+        pointer-events: none;
+      }
+
+      .arena-layer {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 14px 22px 62px 22px;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .arena-single {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        height: 100%;
+      }
+      .arena-single img {
+        height: 440px;
+        width: 520px;
+        object-fit: contain;
+        filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.78));
+      }
+
+      .arena-duo {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-evenly;
+        gap: 12px;
+      }
+      .arena-duo .pose-col {
+        width: 440px;
+        height: 458px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .arena-duo .pose-col img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.78));
+      }
+
+      .arena-quad {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .arena-quad .pose-col {
+        width: 230px;
+        height: 430px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .arena-quad .pose-col img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.78));
+      }
+
+      .arena-pills-row {
+        position: absolute;
+        bottom: 12px;
+        left: 20px;
+        right: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        gap: 10px;
+        z-index: 12;
+      }
+
+      .hero-pill {
+        background: #040d29;
+        border: 3px solid var(--white);
+        border-radius: 999px;
+        padding: 6px 20px 4px 20px;
+        font-family: var(--font-display);
+        font-size: 34px;
+        letter-spacing: 0.05em;
+        color: var(--white);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+        white-space: nowrap;
+      }
+      .hero-pill.yellow { border-color: var(--yellow); color: var(--yellow); }
+      .hero-pill.red { background: #7f1115; border-color: #ff9fa3; color: var(--white); }
+      .hero-pill.compact { font-size: 27px; padding: 5px 12px 3px 12px; }
+
+      .arena-stamp {
+        position: absolute;
+        top: 16px;
+        right: 20px;
+        z-index: 15;
+        font-family: var(--font-display);
+        font-size: 38px;
+        letter-spacing: 0.06em;
+        padding: 6px 20px 3px 20px;
+        border-radius: 12px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      }
+      .arena-stamp.bad { background: var(--red); color: var(--white); border: 3px solid var(--white); }
+      .arena-stamp.good { background: var(--yellow); color: var(--royal-deep); border: 3px solid var(--royal-deep); }
+
+      /* ===== ACT 7: REGLA DE ORO — FULL 10-PLAYER SQUAD (28.44 - 32.32s) ===== */
+      #scene-rule { z-index: 30; opacity: 0; }
+
+      .rule-bg-word {
+        position: absolute;
+        top: 290px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: var(--font-display);
+        font-size: 245px;
+        line-height: 0.86;
+        letter-spacing: 0.04em;
+        color: rgba(255, 241, 1, 0.16);
+        pointer-events: none;
+      }
+
+      .squad-showcase {
+        position: absolute;
+        top: 318px;
+        left: 28px;
+        right: 28px;
+        height: 610px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 6px;
+        z-index: 8;
+      }
+
+      .squad-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        height: 298px;
+      }
+
+      .squad-member {
+        width: 196px;
+        height: 292px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .squad-member img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 16px 26px rgba(4, 10, 32, 0.8));
+      }
+
+      .rule-card {
+        position: absolute;
+        top: 948px;
+        left: 52px;
+        right: 52px;
+        z-index: 14;
+        background: rgba(4, 13, 41, 0.96);
+        border: 5px solid var(--yellow);
+        border-radius: 30px;
+        padding: 22px 26px 24px 26px;
+        text-align: center;
+        box-shadow: 0 26px 64px rgba(0, 0, 0, 0.68);
+      }
+
+      .rule-eyebrow {
+        display: inline-block;
+        background: var(--yellow);
+        color: var(--royal-deep);
+        font-family: var(--font-display);
+        font-size: 36px;
+        letter-spacing: 0.08em;
+        padding: 4px 22px 1px 22px;
+        border-radius: 9px;
+        margin-bottom: 10px;
+      }
+
+      .rule-headline {
+        font-family: var(--font-display);
+        font-size: 58px;
+        line-height: 0.98;
+        color: var(--white);
+        letter-spacing: 0.03em;
+        margin-bottom: 16px;
+      }
+      .rule-headline span { color: var(--yellow); }
+
+      .rule-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+      .rule-chip {
+        background: rgba(18, 52, 136, 0.9);
+        border: 2.5px solid var(--yellow);
+        border-radius: 14px;
+        padding: 8px 16px 6px 16px;
+        font-family: var(--font-display);
+        font-size: 31px;
+        letter-spacing: 0.04em;
+        color: var(--white);
+      }
+      .rule-chip span { color: var(--yellow); }
+
+      /* ===== ACT 8: OUTRO CTA (32.34 - 37.80s) — SINGLE CREST, NO URL ===== */
+      #scene-outro { z-index: 35; opacity: 0; }
+
+      .outro-center {
+        position: absolute;
+        top: 285px;
+        left: 56px;
+        right: 56px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 26px;
+      }
+
+      .outro-crest { width: 332px; height: 272px; display: flex; align-items: center; justify-content: center; }
+      .outro-crest img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        image-rendering: -webkit-optimize-contrast;
+        filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.58)) drop-shadow(0 18px 36px rgba(0, 0, 0, 0.74));
+      }
+
+      .outro-trio {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 10px;
+        height: 315px;
+      }
+      .outro-avatar { width: 255px; height: 305px; display: flex; align-items: flex-end; justify-content: center; }
+      .outro-avatar img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.7)); }
+
+      .outro-cta-box {
+        width: 100%;
+        background: rgba(4, 13, 41, 0.96);
+        border: 5px solid var(--yellow);
+        border-radius: 28px;
+        padding: 28px 32px;
+        text-align: center;
+        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.62);
+      }
+      .outro-cta-main { font-family: var(--font-display); font-size: 64px; line-height: 0.98; letter-spacing: 0.03em; color: var(--white); }
+      .outro-cta-main span { color: var(--yellow); }
+      .outro-cta-sub { margin-top: 12px; font-family: var(--font-ui); font-size: 27px; font-weight: 800; color: #dbeafe; line-height: 1.35; }
+      .outro-footer-tag { font-family: var(--font-display); font-size: 38px; letter-spacing: 0.08em; color: var(--yellow); }
+
+      /* ===== ALWAYS-ON WORD-BY-WORD CAPTIONS ===== */
+      #captions-wrap {
+        position: absolute;
+        inset: auto;
+        bottom: 225px;
+        left: 52px;
+        right: 52px;
+        width: auto;
+        height: auto;
+        z-index: 80;
+        display: flex;
+        justify-content: center;
+        pointer-events: none;
+        overflow: visible;
+      }
+
+      #captions-box {
+        max-width: 976px;
+        background: rgba(4, 13, 41, 0.94);
+        border: 3.5px solid rgba(255, 241, 1, 0.65);
+        border-radius: 22px;
+        padding: 16px 28px;
+        text-align: center;
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.68);
+        line-height: 1.24;
+        opacity: 0;
+      }
+
+      .cap-word {
+        display: inline-block;
+        margin: 0 9px;
+        font-family: var(--font-ui);
+        font-size: 38px;
+        font-weight: 900;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.72);
+        text-shadow: 0 3px 10px rgba(0, 0, 0, 0.74);
+      }
+      .cap-word.spoken { color: var(--white); }
+      .cap-word.active { color: var(--yellow); margin: 0 13px; transform: scale(1.08); }
+    
+      /* ===== SEASON 1 MASTER POLISH OVERRIDES ===== */
+      /* 1) Official unmodified {{CLUB_NAME}} crest on crisp white medal (zero white artifacts) */
+      .crest-float {
+        width: 174px !important;
+        height: 152px !important;
+        background: #ffffff !important;
+        border: 4.5px solid var(--yellow) !important;
+        border-radius: 26px !important;
+        padding: 6px 8px !important;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.62) !important;
+      }
+      .crest-float img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+        filter: none !important;
+      }
+      .outro-crest {
+        width: 344px !important;
+        height: 294px !important;
+        background: #ffffff !important;
+        border: 6px solid var(--yellow) !important;
+        border-radius: 42px !important;
+        padding: 14px 18px !important;
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72) !important;
+      }
+      .outro-crest img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+        filter: none !important;
+      }
+
+      /* 2) Portada 100% legible — ZERO characters covering ANY letter of the title! */
+      .poster-bg-type {
+        top: 280px !important;
+        left: 44px !important;
+        right: 44px !important;
+        font-size: 142px !important;
+        line-height: 0.89 !important;
+        z-index: 18 !important;
+        text-shadow: 0 14px 38px rgba(4, 12, 38, 0.88) !important;
+      }
+      .hook-hero-wrap {
+        top: 552px !important;
+        left: 190px !important;
+        width: 700px !important;
+        height: 625px !important;
+        z-index: 10 !important;
+      }
+      .duo-heroes {
+        top: 554px !important;
+        left: 34px !important;
+        right: 34px !important;
+        height: 622px !important;
+        z-index: 10 !important;
+      }
+      .hero-slot {
+        width: 485px !important;
+        height: 610px !important;
+      }
+      .player-tag {
+        top: 1196px !important;
+        z-index: 20 !important;
+        background: #040d29 !important;
+      }
+      .hook-badge-3, .hook-badge-save {
+        top: 1298px !important;
+        left: 0 !important;
+        right: 0 !important;
+        margin: 0 auto !important;
+        transform: none !important;
+        font-size: 48px !important;
+        padding: 8px 28px 4px 28px !important;
+        z-index: 20 !important;
+      }
+
+      /* 3) Rule screen 100% legible — title cleanly above character! */
+      .rule-bg-word {
+        top: 284px !important;
+        font-size: 132px !important;
+        line-height: 0.9 !important;
+        z-index: 16 !important;
+      }
+      .rule-hero-wrap {
+        top: 426px !important;
+        left: 230px !important;
+        width: 620px !important;
+        height: 545px !important;
+        z-index: 10 !important;
+      }
+      .rule-duo-wrap {
+        top: 432px !important;
+        height: 535px !important;
+        z-index: 10 !important;
+      }
+      .rule-duo-wrap img {
+        height: 515px !important;
+      }
+      .rule-card {
+        top: 985px !important;
+        background: #040d29 !important;
+        border: 5.5px solid var(--yellow) !important;
+      }
+
+      /* 4) Bigger, crisper, high-contrast pitch labels (zero cutoffs!) */
+      .actor-tag {
+        font-size: 25px !important;
+        padding: 4px 12px 2px 12px !important;
+        background: #040d29 !important;
+        border: 3px solid #ffffff !important;
+        color: #ffffff !important;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.88) !important;
+        white-space: nowrap !important;
+      }
+      .actor-tag.star, .actor.protagonist .actor-tag {
+        border-color: var(--yellow) !important;
+        color: var(--yellow) !important;
+      }
+      .outro-avatar {
+        width: 270px !important;
+        height: 300px !important;
+      }
+
+      .rule-card { top: 948px !important; }
+      .rule-bg-word { top: 290px !important; font-size: 245px !important; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.8" data-width="1080" data-height="1920">
+      <audio
+        id="master-audio"
+        src="assets/audio-master.mp3"
+        data-start="0"
+        data-duration="37.8"
+        data-has-audio="true"
+        data-track-index="9"
+      ></audio>
+
+      <!-- Atmosphere Layer -->
+      <div id="atmosphere" class="clip" data-start="0" data-duration="37.8" data-track-index="0">
+        <div class="stadium-glow"></div>
+        <div class="light-beam" id="beam-left" data-layout-allow-overflow></div>
+        <div class="light-beam" id="beam-right" data-layout-allow-overflow></div>
+        <div class="bokeh-layer" id="bokeh-layer" data-layout-allow-overflow></div>
+        <div class="snow-layer" id="snow-layer" data-layout-allow-overflow></div>
+      </div>
+
+      <!-- Persistent HUD -->
+      <div id="hud" class="clip" data-start="0" data-duration="37.8" data-track-index="7">
+        <div class="hud-left" data-layout-allow-safe-zone>
+          <div class="brand-kicker" data-layout-allow-safe-zone>{{SERIES_NAME}}</div>
+          <div class="brand-meta" data-layout-allow-safe-zone>
+            <span class="dot"></span>
+            <span data-layout-allow-safe-zone>FÚTBOL 7 · 5 ERRORES QUE CUESTAN GOLES</span>
+          </div>
+          <div class="tricolor-bar"><span></span><span></span><span></span></div>
+        </div>
+        <div class="crest-float" id="hud-crest">
+          <img src="assets/logo.png" alt="{{CLUB_NAME}}" />
+        </div>
+      </div>
+
+      <!-- ACT 1: HOOK POSTER (0.00 - 4.46s) -->
+      <div id="scene-hook" class="clip" data-start="0" data-duration="4.5" data-track-index="1">
+        <div class="poster-pulse-ring" id="hook-ring"></div>
+        <div class="poster-bg-type" id="hook-title" data-layout-allow-occlusion data-layout-allow-safe-zone>
+          <div id="hook-line-1" data-layout-allow-occlusion data-layout-allow-safe-zone>5</div>
+          <div id="hook-line-2" class="accent-line" data-layout-allow-occlusion data-layout-allow-safe-zone>ERRORES</div>
+        </div>
+        <div class="duo-heroes" id="hook-heroes">
+          <div class="hero-slot" id="hook-wb1"><img src="assets/wb1-promo.png" alt="{{WB1_NAME}} 15 con megáfono" /></div>
+          <div class="hero-slot" id="hook-grano"><img src="assets/ref0-run.png" alt="{{REF0_NAME}} 00 árbitro" /></div>
+        </div>
+        <div class="hook-badge-save" id="hook-badge-save" data-layout-allow-safe-zone>GUÁRDALO ANTES DEL PARTIDO</div>
+        <div class="player-tag" id="hook-tag" data-layout-allow-safe-zone>
+          <span class="num" data-layout-allow-safe-zone>#15 {{WB1_NAME}}</span>
+          <span class="label" data-layout-allow-safe-zone>· #00 {{REF0_NAME}} · TODO EL EQUIPO</span>
+        </div>
+      </div>
+
+      <!-- ACT 2-6: 5 ERRORS -> PIXAR ACTION FIX STAGE (4.46 - 28.44s) -->
+      <div id="scene-errors" class="clip" data-start="4.4" data-duration="24.2" data-track-index="2">
+        <div class="error-stage">
+          <!-- 1) Top Progress Rail -->
+          <div class="progress-bar-row">
+            <div class="step-pills">
+              <div class="step-dot" id="step-1">1</div>
+              <div class="step-dot" id="step-2">2</div>
+              <div class="step-dot" id="step-3">3</div>
+              <div class="step-dot" id="step-4">4</div>
+              <div class="step-dot" id="step-5">5</div>
+            </div>
+            <div class="state-pill" id="state-pill">✕ ERROR 1 DE 5</div>
+          </div>
+
+          <!-- 2) Dynamic Headline Banner -->
+          <div class="err-headline-box" id="err-headline-box">
+            <div class="err-title-main" id="err-title-main">1. PASARLE AL 5 MARCADO</div>
+            <div class="err-title-sub" id="err-title-sub">Si está encerrado por dos, te la roban de una</div>
+          </div>
+
+          <!-- 3) Animated Mini Tactical Pitch (SVG 920 x 366) -->
+          <div class="mini-pitch-card err-glow" id="mini-pitch-card">
+            <svg class="mini-pitch-svg" viewBox="0 0 920 366" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="turfGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#17653e" />
+                  <stop offset="50%" stop-color="#1b7447" />
+                  <stop offset="100%" stop-color="#135232" />
+                </linearGradient>
+                <marker id="arrRed" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+                  <path d="M 1 1 L 11 6 L 1 11 z" fill="#ff3b41" />
+                </marker>
+                <marker id="arrYellow" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+                  <path d="M 1 1 L 11 6 L 1 11 z" fill="#fff101" />
+                </marker>
+                <marker id="arrCyan" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+                  <path d="M 1 1 L 11 6 L 1 11 z" fill="#67e8f9" />
+                </marker>
+              </defs>
+
+              <!-- Turf stripes -->
+              <rect x="0" y="0" width="920" height="366" fill="url(#turfGrad)" />
+              <g opacity="0.14" fill="#ffffff">
+                <rect x="0" y="0" width="92" height="366" />
+                <rect x="184" y="0" width="92" height="366" />
+                <rect x="368" y="0" width="92" height="366" />
+                <rect x="552" y="0" width="92" height="366" />
+                <rect x="736" y="0" width="92" height="366" />
+              </g>
+
+              <!-- Pitch markings (Horizontal 7v7 pitch: {{CLUB_NAME}} attacks LEFT -> RIGHT) -->
+              <g stroke="rgba(255,255,255,0.72)" stroke-width="3.5" fill="none">
+                <rect x="28" y="22" width="864" height="322" rx="6" />
+                <line x1="460" y1="22" x2="460" y2="344" />
+                <circle cx="460" cy="183" r="56" />
+                <circle cx="460" cy="183" r="4" fill="#ffffff" />
+                <!-- Left penalty box ({{CLUB_NAME}} goal) -->
+                <rect x="28" y="96" width="126" height="174" />
+                <rect x="12" y="138" width="16" height="90" stroke="#fff101" stroke-width="4" />
+                <!-- Right penalty box (Rival goal) -->
+                <rect x="766" y="96" width="126" height="174" />
+                <rect x="892" y="138" width="16" height="90" stroke="#ffffff" stroke-width="4" />
+              </g>
+
+              <!-- ===== PITCH LAYER 1: EL 5 MARCADO ===== -->
+              <g id="pitch-e1" opacity="0">
+                <!-- Error arrow: forced pass into 2v1 trap -->
+                <g id="p1-err-fx">
+                  <circle cx="445" cy="183" r="58" fill="rgba(235,31,36,0.28)" stroke="#ff3b41" stroke-width="3.5" stroke-dasharray="10 7" />
+                  <line x1="255" y1="230" x2="412" y2="192" stroke="#ff3b41" stroke-width="7" stroke-dasharray="12 8" marker-end="url(#arrRed)" />
+                  <rect x="315" y="64" width="260" height="38" rx="10" fill="#7f1115" stroke="#ff9fa3" stroke-width="2.5" />
+                  <text x="445" y="90" text-anchor="middle" fill="#ffffff" font-family="Bebas Neue, sans-serif" font-size="27" letter-spacing="1.5">✕ TRAMPA 2 CONTRA 1</text>
+                </g>
+                <!-- Fix arrows: open wide to #15 OR skip to #11 -->
+                <g id="p1-fix-fx" opacity="0">
+                  <path d="M 255 230 Q 410 318 598 292" stroke="#fff101" stroke-width="7" fill="none" marker-end="url(#arrYellow)" />
+                  <path d="M 255 230 Q 480 96 710 156" stroke="#67e8f9" stroke-width="5.5" stroke-dasharray="10 7" fill="none" marker-end="url(#arrCyan)" />
+                  <rect x="462" y="302" width="308" height="36" rx="9" fill="#040d29" stroke="#fff101" stroke-width="2.5" />
+                  <text x="616" y="328" text-anchor="middle" fill="#fff101" font-family="Bebas Neue, sans-serif" font-size="25" letter-spacing="1.2">✓ BANDA LIBRE (#15) O AL 9</text>
+                </g>
+                <!-- Tokens -->
+                <g transform="translate(232,235)"><circle r="24" fill="#1744b3" stroke="#fff101" stroke-width="3.5" /><text y="9" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="28">4</text></g>
+                <g transform="translate(445,183)"><circle r="26" fill="#1744b3" stroke="#fff101" stroke-width="4" /><text y="9" text-anchor="middle" fill="#fff101" font-family="Bebas Neue" font-size="30">23</text></g>
+                <g transform="translate(625,286)"><circle r="24" fill="#1744b3" stroke="#fff101" stroke-width="3.5" /><text y="9" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="28">15</text></g>
+                <g transform="translate(740,162)"><circle r="24" fill="#1744b3" stroke="#fff101" stroke-width="3.5" /><text y="9" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="28">11</text></g>
+                <!-- 2 rivals pinching the #5 -->
+                <g transform="translate(476,144)"><circle r="20" fill="#dc2626" stroke="#fff" stroke-width="3" /><text y="7" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="22">R</text></g>
+                <g transform="translate(478,220)"><circle r="20" fill="#dc2626" stroke="#fff" stroke-width="3" /><text y="7" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="22">R</text></g>
+              </g>
+
+              <!-- ===== PITCH LAYER 2: DESPEJAR POR EL MEDIO ===== -->
+              <g id="pitch-e2" opacity="0">
+                <g id="p2-err-fx">
+                  <rect x="290" y="128" width="165" height="110" rx="14" fill="rgba(235,31,36,0.28)" stroke="#ff3b41" stroke-width="3.5" stroke-dasharray="10 6" />
+                  <line x1="168" y1="183" x2="345" y2="183" stroke="#ff3b41" stroke-width="7" stroke-dasharray="12 8" marker-end="url(#arrRed)" />
+                  <rect x="234" y="64" width="276" height="38" rx="10" fill="#7f1115" stroke="#ff9fa3" stroke-width="2.5" />
+                  <text x="372" y="90" text-anchor="middle" fill="#ffffff" font-family="Bebas Neue" font-size="27" letter-spacing="1.5">✕ REGALA TIRO AL RIVAL</text>
+                </g>
+                <g id="p2-fix-fx" opacity="0">
+                  <path d="M 168 183 Q 275 56 545 48" stroke="#fff101" stroke-width="8" fill="none" marker-end="url(#arrYellow)" />
+                  <rect x="422" y="66" width="326" height="38" rx="10" fill="#040d29" stroke="#fff101" stroke-width="2.5" />
+                  <text x="585" y="92" text-anchor="middle" fill="#fff101" font-family="Bebas Neue" font-size="27" letter-spacing="1.3">✓ FUERTE, ALTO Y A LA BANDA</text>
+                </g>
+                <g transform="translate(76,183)"><circle r="22" fill="#0a256e" stroke="#fff101" stroke-width="3" /><text y="8" text-anchor="middle" fill="#fff101" font-family="Bebas Neue" font-size="25">01</text></g>
+                <g transform="translate(154,183)"><circle r="26" fill="#1744b3" stroke="#fff101" stroke-width="4" /><text y="9" text-anchor="middle" fill="#fff101" font-family="Bebas Neue" font-size="30">4</text></g>
+                <g transform="translate(184,264)"><circle r="24" fill="#1744b3" stroke="#fff101" stroke-width="3.5" /><text y="9" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="28">6</text></g>
+                <g transform="translate(382,183)"><circle r="22" fill="#dc2626" stroke="#fff" stroke-width="3" /><text y="8" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="23">R9</text></g>
+              </g>
+
+              <!-- ===== PITCH LAYER 3: BANDAS QUE NO BAJAN (2 vs 4) ===== -->
+              <g id="pitch-e3" opacity="0">
+                <g id="p3-err-fx">
+                  <rect x="132" y="54" width="265" height="258" rx="18" fill="rgba(235,31,36,0.22)" stroke="#ff3b41" stroke-width="3.5" stroke-dasharray="10 6" />
+                  <line x1="408" y1="90" x2="225" y2="115" stroke="#ff3b41" stroke-width="6" marker-end="url(#arrRed)" />
+                  <line x1="408" y1="276" x2="225" y2="250" stroke="#ff3b41" stroke-width="6" marker-end="url(#arrRed)" />
+                  <rect x="415" y="160" width="330" height="44" rx="11" fill="#7f1115" stroke="#ff9fa3" stroke-width="2.5" />
+                  <text x="580" y="191" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="29" letter-spacing="1.4">✕ 2 DEFENSAS VS 4 RIVALES</text>
+                </g>
+                <g id="p3-fix-fx" opacity="0">
+                  <path d="M 650 66 Q 445 64 265 92" stroke="#fff101" stroke-width="7.5" fill="none" marker-end="url(#arrYellow)" />
+                  <path d="M 650 300 Q 445 302 265 274" stroke="#fff101" stroke-width="7.5" fill="none" marker-end="url(#arrYellow)" />
+                  <rect x="398" y="160" width="364" height="44" rx="11" fill="#040d29" stroke="#fff101" stroke-width="3" />
+                  <text x="580" y="191" text-anchor="middle" fill="#fff101" font-family="Bebas Neue" font-size="29" letter-spacing="1.2">✓ BANDAS BAJAN · BLOQUE 4-1-1</text>
+                </g>
+                <g transform="translate(76,183)"><circle r="22" fill="#0a256e" stroke="#fff101" stroke-width="3" /><text y="8" text-anchor="middle" fill="#fff101" font-family="Bebas Neue" font-size="25">01</text></g>
+                <g transform="translate(215,146)"><circle r="23" fill="#1744b3" stroke="#fff101" stroke-width="3.5" /><text y="8" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="26">4</text></g>
+                <g transform="translate(215,220)"><circle r="23" fill="#1744b3" stroke="#fff101" stroke-width="3.5" /><text y="8" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="26">6</text></g>
+                <g id="p3-wing-top" transform="translate(650,66)"><circle r="24" fill="#1744b3" stroke="#fff101" stroke-width="4" /><text y="9" text-anchor="middle" fill="#fff101" font-family="Bebas Neue" font-size="28">15</text></g>
+                <g id="p3-wing-bot" transform="translate(650,300)"><circle r="24" fill="#1744b3" stroke="#fff101" stroke-width="4" /><text y="9" text-anchor="middle" fill="#fff101" font-family="Bebas Neue" font-size="28">99</text></g>
+                <!-- 4 rivals -->
+                <g transform="translate(362,88)"><circle r="19" fill="#dc2626" stroke="#fff" stroke-width="2.5" /><text y="7" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="20">R</text></g>
+                <g transform="translate(334,152)"><circle r="19" fill="#dc2626" stroke="#fff" stroke-width="2.5" /><text y="7" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="20">R</text></g>
+                <g transform="translate(334,214)"><circle r="19" fill="#dc2626" stroke="#fff" stroke-width="2.5" /><text y="7" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="20">R</text></g>
+                <g transform="translate(362,278)"><circle r="19" fill="#dc2626" stroke="#fff" stroke-width="2.5" /><text y="7" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="20">R</text></g>
+              </g>
+
+              <!-- ===== PITCH LAYER 4: EL 9 QUE ABANDONA EL ÁREA ===== -->
+              <g id="pitch-e4" opacity="0">
+                <g id="p4-err-fx">
+                  <rect x="752" y="96" width="136" height="174" rx="10" fill="rgba(235,31,36,0.3)" stroke="#ff3b41" stroke-width="4" stroke-dasharray="10 6" />
+                  <path d="M 735 183 Q 600 183 505 183" stroke="#ff3b41" stroke-width="7" stroke-dasharray="12 8" fill="none" marker-end="url(#arrRed)" />
+                  <rect x="632" y="34" width="254" height="40" rx="10" fill="#7f1115" stroke="#ff9fa3" stroke-width="2.5" />
+                  <text x="759" y="62" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="29" letter-spacing="1.4">✕ ÁREA RIVAL VACÍA</text>
+                </g>
+                <g id="p4-fix-fx" opacity="0">
+                  <!-- #9 lays off to #5 -> #5 filters -> #9 finishes! -->
+                  <line x1="670" y1="183" x2="555" y2="183" stroke="#67e8f9" stroke-width="6" stroke-dasharray="9 6" marker-end="url(#arrCyan)" />
+                  <path d="M 548 183 Q 668 112 792 146" stroke="#fff101" stroke-width="7.5" fill="none" marker-end="url(#arrYellow)" />
+                  <line x1="816" y1="158" x2="885" y2="178" stroke="#fff101" stroke-width="7" marker-end="url(#arrYellow)" />
+                  <rect x="428" y="294" width="358" height="40" rx="10" fill="#040d29" stroke="#fff101" stroke-width="2.5" />
+                  <text x="607" y="322" text-anchor="middle" fill="#fff101" font-family="Bebas Neue" font-size="28" letter-spacing="1.3">✓ #5 ASISTE · #9 PICA Y DEFINE</text>
+                </g>
+                <g transform="translate(520,183)"><circle r="25" fill="#1744b3" stroke="#fff101" stroke-width="4" /><text y="9" text-anchor="middle" fill="#fff101" font-family="Bebas Neue" font-size="29">23</text></g>
+                <g id="p4-9" transform="translate(480,183)"><circle r="26" fill="#1744b3" stroke="#fff101" stroke-width="4" /><text y="9" text-anchor="middle" fill="#fff101" font-family="Bebas Neue" font-size="30">11</text></g>
+                <g transform="translate(748,144)"><circle r="20" fill="#dc2626" stroke="#fff" stroke-width="2.5" /><text y="7" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="22">R</text></g>
+                <g transform="translate(748,224)"><circle r="20" fill="#dc2626" stroke="#fff" stroke-width="2.5" /><text y="7" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="22">R</text></g>
+              </g>
+
+              <!-- ===== PITCH LAYER 5: PERDERLA Y BAJAR LA CABEZA ===== -->
+              <g id="pitch-e5" opacity="0">
+                <g id="p5-err-fx">
+                  <path d="M 555 170 Q 430 175 295 175" stroke="#ff3b41" stroke-width="7.5" stroke-dasharray="12 8" fill="none" marker-end="url(#arrRed)" />
+                  <rect x="242" y="64" width="352" height="40" rx="10" fill="#7f1115" stroke="#ff9fa3" stroke-width="2.5" />
+                  <text x="418" y="92" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="29" letter-spacing="1.4">✕ RIVAL SALE SOLO A LA CONTRA</text>
+                </g>
+                <g id="p5-fix-fx" opacity="0">
+                  <circle cx="555" cy="175" r="56" fill="rgba(255,241,1,0.22)" stroke="#fff101" stroke-width="4" stroke-dasharray="10 6" />
+                  <line x1="646" y1="138" x2="582" y2="164" stroke="#fff101" stroke-width="7.5" marker-end="url(#arrYellow)" />
+                  <line x1="486" y1="252" x2="432" y2="196" stroke="#67e8f9" stroke-width="6.5" marker-end="url(#arrCyan)" />
+                  <rect x="240" y="290" width="428" height="40" rx="10" fill="#040d29" stroke="#fff101" stroke-width="2.5" />
+                  <text x="454" y="318" text-anchor="middle" fill="#fff101" font-family="Bebas Neue" font-size="27" letter-spacing="1.2">✓ 5 SEGUNDOS: {{WB1_NAME}}ONA YA + TAPA PASE</text>
+                </g>
+                <g id="p5-20" transform="translate(658,136)"><circle r="26" fill="#1744b3" stroke="#fff101" stroke-width="4" /><text y="9" text-anchor="middle" fill="#fff101" font-family="Bebas Neue" font-size="30">20</text></g>
+                <g id="p5-23" transform="translate(490,264)"><circle r="24" fill="#1744b3" stroke="#fff101" stroke-width="3.5" /><text y="9" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="28">23</text></g>
+                <g transform="translate(555,175)"><circle r="22" fill="#dc2626" stroke="#fff" stroke-width="3" /><text y="8" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="23">R</text></g>
+                <g transform="translate(380,175)"><circle r="20" fill="#dc2626" stroke="#fff" stroke-width="2.5" /><text y="7" text-anchor="middle" fill="#fff" font-family="Bebas Neue" font-size="22">R</text></g>
+              </g>
+
+              <!-- Animated Soccer Ball -->
+              <g id="mini-ball" transform="translate(255, 230)">
+                <circle cx="0" cy="4" r="12" fill="rgba(0,0,0,0.45)" />
+                <circle cx="0" cy="0" r="12" fill="#ffffff" stroke="#07194a" stroke-width="2.5" />
+                <polygon points="0,-6 5,-2 3,4 -3,4 -5,-2" fill="#07194a" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- 4) BIG PIXAR ACTION HERO ARENA -->
+          <div class="hero-arena" id="hero-arena">
+            <div class="arena-floor-glow"></div>
+
+            <!-- E1 ERROR: {{DM5_NAME}} sufriendo -->
+            <div class="arena-layer" id="hero-e1-err">
+              <div class="arena-stamp bad">✕ NO LA REGALES</div>
+              <div class="arena-single"><img src="assets/dm5-error.png" alt="{{DM5_NAME}} 23 marcado" /></div>
+              <div class="arena-pills-row">
+                <div class="hero-pill red">#23 {{DM5_NAME}} · ENCERRADO POR 2</div>
+              </div>
+            </div>
+            <!-- E1 FIX: {{DM5_NAME}} volea + {{WB1_NAME}} gambeta -->
+            <div class="arena-layer" id="hero-e1-fix">
+              <div class="arena-stamp good">✓ SEÑUELO Y BANDA</div>
+              <div class="arena-duo">
+                <div class="pose-col" id="pose-e1-a"><img src="assets/dm5-action.png" alt="{{DM5_NAME}} 23 acción" /></div>
+                <div class="pose-col" id="pose-e1-b"><img src="assets/wb1-action.png" alt="{{WB1_NAME}} 15 banda libre" /></div>
+              </div>
+              <div class="arena-pills-row">
+                <div class="hero-pill yellow">#23 {{DM5_NAME}} (5)</div>
+                <div class="hero-pill">#15 {{WB1_NAME}} · BANDA LIBRE</div>
+              </div>
+            </div>
+
+            <!-- E2 ERROR: {{CB1_NAME}} sufriendo -->
+            <div class="arena-layer" id="hero-e2-err">
+              <div class="arena-stamp bad">✕ NUNCA POR EL MEDIO</div>
+              <div class="arena-single"><img src="assets/cb1-error.png" alt="{{CB1_NAME}} 4 despeje peligroso" /></div>
+              <div class="arena-pills-row">
+                <div class="hero-pill red">#4 {{CB1_NAME}} · REBOTE AL CENTRO</div>
+              </div>
+            </div>
+            <!-- E2 FIX: {{CB2_NAME}} volea acrobática + {{CB1_NAME}} corre -->
+            <div class="arena-layer" id="hero-e2-fix">
+              <div class="arena-stamp good">✓ ALTO Y A LA BANDA</div>
+              <div class="arena-duo">
+                <div class="pose-col" id="pose-e2-a"><img src="assets/cb2-action.png" alt="{{CB2_NAME}} 6 volea" /></div>
+                <div class="pose-col" id="pose-e2-b"><img src="assets/cb1-action.png" alt="{{CB1_NAME}} 4 cobertura" /></div>
+              </div>
+              <div class="arena-pills-row">
+                <div class="hero-pill yellow">#6 {{CB2_NAME}} · DESPEJE</div>
+                <div class="hero-pill">#4 {{CB1_NAME}} · CENTRAL</div>
+              </div>
+            </div>
+
+            <!-- E3 ERROR: {{GK1_NAME}} sufriendo 2v4 -->
+            <div class="arena-layer" id="hero-e3-err">
+              <div class="arena-stamp bad">✕ 2 CONTRA 4 ATRÁS</div>
+              <div class="arena-single"><img src="assets/gk1-error.png" alt="{{GK1_NAME}} 01 sufriendo contraataque" /></div>
+              <div class="arena-pills-row">
+                <div class="hero-pill red">#01 {{GK1_NAME}} · SIN AYUDA DE BANDAS</div>
+              </div>
+            </div>
+            <!-- E3 FIX: 4-player recovery wall! -->
+            <div class="arena-layer" id="hero-e3-fix">
+              <div class="arena-stamp good">✓ TODOS REPLIEGAN</div>
+              <div class="arena-quad">
+                <div class="pose-col" id="pose-e3-a"><img src="assets/wb1-action.png" alt="{{WB1_NAME}} 15 baja" /></div>
+                <div class="pose-col" id="pose-e3-b"><img src="assets/gk1-action.png" alt="{{GK1_NAME}} 01 volando" /></div>
+                <div class="pose-col" id="pose-e3-c"><img src="assets/gk2-action.png" alt="Arquero 2 1 firme" /></div>
+                <div class="pose-col" id="pose-e3-d"><img src="assets/wb2-action.png" alt="Volante 99 cierra" /></div>
+              </div>
+              <div class="arena-pills-row">
+                <div class="hero-pill compact yellow">#15 {{WB1_NAME}}</div>
+                <div class="hero-pill compact">#01 {{GK1_NAME}}</div>
+                <div class="hero-pill compact">#1 ARQUERO 2</div>
+                <div class="hero-pill compact yellow">#99 VOLANTE</div>
+              </div>
+            </div>
+
+            <!-- E4 ERROR: {{ST9_NAME}} sufriendo -->
+            <div class="arena-layer" id="hero-e4-err">
+              <div class="arena-stamp bad">✕ ÁREA VACÍA</div>
+              <div class="arena-single"><img src="assets/st9-error.png" alt="{{ST9_NAME}} 11 fuera del área" /></div>
+              <div class="arena-pills-row">
+                <div class="hero-pill red">#11 {{ST9_NAME}} · BAJÓ DE MÁS</div>
+              </div>
+            </div>
+            <!-- E4 FIX: #5 asiste + #9 cabezazo define! -->
+            <div class="arena-layer" id="hero-e4-fix">
+              <div class="arena-stamp good">✓ #5 ASISTE · #9 DEFINE</div>
+              <div class="arena-duo">
+                <div class="pose-col" id="pose-e4-a"><img src="assets/dm5-action.png" alt="{{DM5_NAME}} 23 asiste" /></div>
+                <div class="pose-col" id="pose-e4-b"><img src="assets/st9-action.png" alt="{{ST9_NAME}} 11 cabezazo gol" /></div>
+              </div>
+              <div class="arena-pills-row">
+                <div class="hero-pill">#23 {{DM5_NAME}} · ASISTE</div>
+                <div class="hero-pill yellow">#11 {{ST9_NAME}} · DEFINE</div>
+              </div>
+            </div>
+
+            <!-- E5 ERROR: Volante pensando quieto -->
+            <div class="arena-layer" id="hero-e5-err">
+              <div class="arena-stamp bad">✕ SIN REACCIÓN</div>
+              <div class="arena-single"><img src="assets/wb2-error.png" alt="{{WB2_NAME}} 20 dudando" /></div>
+              <div class="arena-pills-row">
+                <div class="hero-pill red">#20 {{WB2_NAME}} · BAJÓ LA CABEZA</div>
+              </div>
+            </div>
+            <!-- E5 FIX A: Volante rodilla + {{REF0_NAME}} corre -->
+            <div class="arena-layer" id="hero-e5-fix-a">
+              <div class="arena-stamp good">✓ 5 SEGUNDOS DE ORO</div>
+              <div class="arena-duo">
+                <div class="pose-col" id="pose-e5-a1"><img src="assets/wb2-ready.png" alt="{{WB2_NAME}} 20 reacciona" /></div>
+                <div class="pose-col" id="pose-e5-a2"><img src="assets/ref0-run.png" alt="{{REF0_NAME}} 00 tapa pase" /></div>
+              </div>
+              <div class="arena-pills-row">
+                <div class="hero-pill yellow">#20 {{WB2_NAME}} · {{WB1_NAME}}ONA YA</div>
+                <div class="hero-pill">#00 {{REF0_NAME}} · TAPA PASE</div>
+              </div>
+            </div>
+            <!-- E5 FIX B: Volante avión + {{REF0_NAME}} corre -->
+            <div class="arena-layer" id="hero-e5-fix-b">
+              <div class="arena-stamp good">✓ BALÓN RECUPERADO</div>
+              <div class="arena-duo">
+                <div class="pose-col" id="pose-e5-b1"><img src="assets/wb2-press.png" alt="{{WB2_NAME}} 20 celebra robo" /></div>
+                <div class="pose-col" id="pose-e5-b2"><img src="assets/ref0-run.png" alt="{{REF0_NAME}} 00 acompaña" /></div>
+              </div>
+              <div class="arena-pills-row">
+                <div class="hero-pill yellow">#20 {{WB2_NAME}} · {{WB1_NAME}}ÓN TOTAL</div>
+                <div class="hero-pill">#00 {{REF0_NAME}} · SEGUNDO TAPA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 7: REGLA DE ORO — ALL 10 CHARACTERS (28.44 - 32.32s) -->
+      <div id="scene-rule" class="clip" data-start="28.4" data-duration="4.0" data-track-index="3">
+        <div class="rule-bg-word" id="rule-bg-word" data-layout-allow-occlusion>EQUIPO</div>
+        <div class="squad-showcase" id="squad-showcase">
+          <div class="squad-row">
+            <div class="squad-member" id="sq-1"><img src="assets/wb1-cover.png" alt="{{WB1_NAME}} 15" /></div>
+            <div class="squad-member" id="sq-2"><img src="assets/dm5-celebrate.png" alt="{{DM5_NAME}} 23" /></div>
+            <div class="squad-member" id="sq-3"><img src="assets/st9-action.png" alt="{{ST9_NAME}} 11" /></div>
+            <div class="squad-member" id="sq-4"><img src="assets/cb1-action.png" alt="{{CB1_NAME}} 4" /></div>
+            <div class="squad-member" id="sq-5"><img src="assets/cb2-celebrate.png" alt="{{CB2_NAME}} 6" /></div>
+          </div>
+          <div class="squad-row">
+            <div class="squad-member" id="sq-6"><img src="assets/wb2-press.png" alt="{{WB2_NAME}} 20" /></div>
+            <div class="squad-member" id="sq-7"><img src="assets/gk1-celebrate.png" alt="{{GK1_NAME}} 01" /></div>
+            <div class="squad-member" id="sq-8"><img src="assets/gk2-celebrate.png" alt="Arquero 2 1" /></div>
+            <div class="squad-member" id="sq-9"><img src="assets/wb2-outro.png" alt="Volante 99" /></div>
+            <div class="squad-member" id="sq-10"><img src="assets/ref0-outro.png" alt="{{REF0_NAME}} 00" /></div>
+          </div>
+        </div>
+        <div class="rule-card" id="rule-card">
+          <div class="rule-eyebrow">REGLA DE ORO · TEMPORADA COMPLETA</div>
+          <div class="rule-headline">CORRIGE ESTOS <span>5 ERRORES</span> Y YA VAS GANANDO</div>
+          <div class="rule-grid">
+            <div class="rule-chip"><span>1.</span> SEÑUELO AL 5</div>
+            <div class="rule-chip"><span>2.</span> DESPEJA A BANDA</div>
+            <div class="rule-chip"><span>3.</span> BANDAS BAJAN</div>
+            <div class="rule-chip"><span>4.</span> EL 9 FIJA Y DEFINE</div>
+            <div class="rule-chip"><span>5.</span> {{WB1_NAME}}ONA EN 5S</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 8: OUTRO CTA (32.34 - 37.80s) — SINGLE CENTERED CREST, NO URL -->
+      <div id="scene-outro" class="clip" data-start="32.3" data-duration="5.5" data-track-index="4">
+        <div class="outro-center">
+          <div class="outro-crest" id="outro-crest">
+            <img src="assets/logo.png" alt="{{CLUB_NAME}}" />
+          </div>
+          <div class="outro-trio" id="outro-trio">
+            <div class="outro-avatar"><img src="assets/wb2-action.png" alt="Volante 99" /></div>
+          </div>
+          <div class="outro-cta-box" id="outro-cta">
+            <div class="outro-cta-main">GUÁRDALO Y <span>COMPÁRTELO</span><br />CON TODO TU EQUIPO</div>
+            <div class="outro-cta-sub">Revísalo antes del viernes · Nos vemos en {{VENUE}}!</div>
+          </div>
+          <div class="outro-footer-tag">{{SERIES_NAME}} · {{CLUB_NAME}}</div>
+        </div>
+      </div>
+      <!-- ALWAYS-ON WORD-BY-WORD CAPTIONS -->
+      <div id="captions-wrap" class="clip" data-start="0" data-duration="37.8" data-track-index="8">
+        <div id="captions-box" data-layout-allow-safe-zone></div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+
+      // 1. Deterministic snow & bokeh particles
+      (function buildAtmosphere() {
+        const bokeh = document.getElementById("bokeh-layer");
+        const snow = document.getElementById("snow-layer");
+        const bokehSeeds = [
+          { x: 110, y: 180, s: 130, c: "#fff101" },
+          { x: 940, y: 240, s: 150, c: "#60a5fa" },
+          { x: 160, y: 1480, s: 140, c: "#3b82f6" },
+          { x: 890, y: 1540, s: 120, c: "#fff101" },
+          { x: 540, y: 880, s: 160, c: "#60a5fa" }
+        ];
+        bokehSeeds.forEach((b) => {
+          const el = document.createElement("div");
+          el.className = "bokeh-dot";
+          el.style.left = b.x + "px";
+          el.style.top = b.y + "px";
+          el.style.width = b.s + "px";
+          el.style.height = b.s + "px";
+          el.style.background = b.c;
+          bokeh.appendChild(el);
+        });
+
+        const flakes = [];
+        for (let i = 0; i < 38; i++) {
+          const el = document.createElement("div");
+          el.className = "snowflake";
+          const sz = 4 + ((i * 7) % 7);
+          el.style.width = sz + "px";
+          el.style.height = sz + "px";
+          el.style.opacity = (0.38 + ((i * 13) % 50) / 100).toFixed(2);
+          snow.appendChild(el);
+          flakes.push({
+            el,
+            x: ((i * 97 + 41) % 1040) + 20,
+            y0: (i * 173) % 1880,
+            speed: 44 + ((i * 29) % 58),
+            drift: 16 + ((i * 11) % 24)
+          });
+        }
+        window.__flakes = flakes;
+      })();
+
+      // 2. Canonical Spanish word-by-word captions synced to transcripts/09-5-errores-goles.json
+      // NO opening punctuation ( / ) anywhere!
+      const PHRASES = [
+        [
+          { w: "Estos", s: 0.0, e: 0.26 }, { w: "5", s: 0.26, e: 0.46 }, { w: "errores", s: 0.46, e: 0.76 },
+          { w: "nos", s: 0.76, e: 0.88 }, { w: "han", s: 0.88, e: 1.0 }, { w: "costado", s: 1.0, e: 1.28 },
+          { w: "más", s: 1.28, e: 1.44 }, { w: "goles", s: 1.44, e: 1.64 }, { w: "que", s: 1.64, e: 1.78 },
+          { w: "cualquier", s: 1.78, e: 2.0 }, { w: "rival.", s: 2.0, e: 2.34 }
+        ],
+        [
+          { w: "Guárdalo", s: 2.58, e: 2.9 }, { w: "y", s: 2.9, e: 3.0 }, { w: "revísalo", s: 3.0, e: 3.36 },
+          { w: "antes", s: 3.36, e: 3.54 }, { w: "de", s: 3.54, e: 3.68 }, { w: "cada", s: 3.68, e: 3.84 },
+          { w: "partido.", s: 3.84, e: 4.24 }
+        ],
+        [
+          { w: "Uno:", s: 4.52, e: 4.86 }, { w: "pasarle", s: 4.86, e: 5.16 }, { w: "al", s: 5.16, e: 5.26 },
+          { w: "5", s: 5.26, e: 5.4 }, { w: "marcado.", s: 5.4, e: 5.84 }
+        ],
+        [
+          { w: "Úsalo", s: 5.94, e: 6.2 }, { w: "de", s: 6.2, e: 6.34 }, { w: "señuelo,", s: 6.34, e: 6.82 },
+          { w: "abre", s: 6.9, e: 7.04 }, { w: "a", s: 7.04, e: 7.1 }, { w: "la", s: 7.1, e: 7.18 },
+          { w: "banda", s: 7.18, e: 7.34 }, { w: "libre", s: 7.34, e: 7.56 }, { w: "o", s: 7.56, e: 7.7 },
+          { w: "salta", s: 7.7, e: 7.96 }, { w: "al", s: 7.96, e: 8.04 }, { w: "9.", s: 8.04, e: 8.18 }
+        ],
+        [
+          { w: "Dos:", s: 8.34, e: 8.88 }, { w: "despejar", s: 8.96, e: 9.32 }, { w: "por", s: 9.32, e: 9.46 },
+          { w: "el", s: 9.46, e: 9.56 }, { w: "medio.", s: 9.56, e: 9.86 }
+        ],
+        [
+          { w: "El", s: 10.04, e: 10.2 }, { w: "central", s: 10.2, e: 10.46 }, { w: "no", s: 10.46, e: 10.64 },
+          { w: "regala", s: 10.64, e: 10.84 }, { w: "tiros:", s: 10.84, e: 11.34 },
+          { w: "despeja", s: 11.48, e: 11.84 }, { w: "fuerte,", s: 11.84, e: 12.24 },
+          { w: "alto", s: 12.4, e: 12.62 }, { w: "y", s: 12.62, e: 12.74 }, { w: "a", s: 12.74, e: 12.8 },
+          { w: "la", s: 12.8, e: 12.86 }, { w: "banda.", s: 12.86, e: 13.12 }
+        ],
+        [
+          { w: "Tres:", s: 13.3, e: 13.78 }, { w: "bandas", s: 13.86, e: 14.06 }, { w: "que", s: 14.06, e: 14.16 },
+          { w: "no", s: 14.16, e: 14.28 }, { w: "bajan", s: 14.28, e: 14.5 }, { w: "y", s: 14.5, e: 14.6 },
+          { w: "dejan", s: 14.6, e: 14.78 }, { w: "2", s: 14.78, e: 14.92 }, { w: "contra", s: 14.92, e: 15.16 },
+          { w: "4.", s: 15.16, e: 15.48 }
+        ],
+        [
+          { w: "El", s: 15.6, e: 15.68 }, { w: "de", s: 15.68, e: 15.76 }, { w: "banda", s: 15.76, e: 15.9 },
+          { w: "ataca", s: 15.9, e: 16.16 }, { w: "como", s: 16.16, e: 16.36 }, { w: "delantero", s: 16.36, e: 16.84 },
+          { w: "y", s: 16.84, e: 16.9 }, { w: "defiende", s: 16.9, e: 17.18 }, { w: "como", s: 17.18, e: 17.36 },
+          { w: "lateral.", s: 17.36, e: 17.68 }
+        ],
+        [
+          { w: "Cuatro:", s: 17.86, e: 18.36 }, { w: "el", s: 18.44, e: 18.54 }, { w: "9", s: 18.54, e: 18.66 },
+          { w: "que", s: 18.66, e: 18.8 }, { w: "abandona", s: 18.8, e: 19.06 }, { w: "el", s: 19.06, e: 19.16 },
+          { w: "área.", s: 19.16, e: 19.42 }
+        ],
+        [
+          { w: "Fija", s: 19.58, e: 19.78 }, { w: "centrales,", s: 19.78, e: 20.42 },
+          { w: "descarga", s: 20.58, e: 20.94 }, { w: "de", s: 20.94, e: 21.04 }, { w: "primera", s: 21.04, e: 21.2 },
+          { w: "al", s: 21.2, e: 21.34 }, { w: "5", s: 21.34, e: 21.56 }, { w: "y", s: 21.56, e: 21.74 },
+          { w: "pica", s: 21.74, e: 21.9 }, { w: "a", s: 21.9, e: 22.0 }, { w: "definir.", s: 22.0, e: 22.32 }
+        ],
+        [
+          { w: "Cinco:", s: 22.4, e: 22.92 }, { w: "perderla", s: 23.02, e: 23.38 }, { w: "y", s: 23.38, e: 23.44 },
+          { w: "bajar", s: 23.44, e: 23.64 }, { w: "la", s: 23.64, e: 23.76 }, { w: "cabeza.", s: 23.76, e: 24.08 }
+        ],
+        [
+          { w: "Los", s: 24.3, e: 24.44 }, { w: "5", s: 24.44, e: 24.66 }, { w: "segundos", s: 24.66, e: 25.0 },
+          { w: "tras", s: 25.0, e: 25.22 }, { w: "pérdida", s: 25.22, e: 25.64 }, { w: "valen", s: 25.64, e: 25.82 },
+          { w: "oro:", s: 25.82, e: 26.06 }
+        ],
+        [
+          { w: "el", s: 26.2, e: 26.34 }, { w: "cercano", s: 26.34, e: 26.6 }, { w: "presiona", s: 26.6, e: 26.94 },
+          { w: "ya", s: 26.94, e: 27.18 }, { w: "y", s: 27.18, e: 27.36 }, { w: "el", s: 27.36, e: 27.46 },
+          { w: "segundo", s: 27.46, e: 27.68 }, { w: "tapa", s: 27.68, e: 27.92 }, { w: "el", s: 27.92, e: 28.06 },
+          { w: "pase.", s: 28.06, e: 28.26 }
+        ],
+        [
+          { w: "Regla", s: 28.46, e: 28.7 }, { w: "de equipo:", s: 28.7, e: 29.1 },
+          { w: "corrige", s: 29.1, e: 29.62 }, { w: "estos", s: 29.62, e: 29.8 }, { w: "5", s: 29.8, e: 30.04 },
+          { w: "errores", s: 30.04, e: 30.44 }
+        ],
+        [
+          { w: "y", s: 30.44, e: 30.54 }, { w: "ya", s: 30.54, e: 30.68 }, { w: "vas", s: 30.68, e: 30.78 },
+          { w: "ganando", s: 30.78, e: 31.1 }, { w: "antes", s: 31.1, e: 31.3 }, { w: "del", s: 31.3, e: 31.46 },
+          { w: "pitazo", s: 31.46, e: 31.8 }, { w: "inicial.", s: 31.8, e: 32.18 }
+        ],
+        [
+          { w: "Guárdalo", s: 32.36, e: 32.68 }, { w: "y", s: 32.68, e: 32.74 }, { w: "compártelo", s: 32.74, e: 33.16 },
+          { w: "con", s: 33.16, e: 33.32 }, { w: "todo", s: 33.32, e: 33.46 }, { w: "tu", s: 33.46, e: 33.58 },
+          { w: "equipo", s: 33.58, e: 33.78 }, { w: "antes", s: 33.78, e: 34.0 }, { w: "del", s: 34.0, e: 34.2 },
+          { w: "viernes.", s: 34.2, e: 34.68 }
+        ],
+        [
+          { w: "Nos", s: 34.8, e: 34.96 }, { w: "vemos", s: 34.96, e: 35.16 }, { w: "en", s: 35.16, e: 35.32 },
+          { w: "Cancha", s: 35.32, e: 35.62 }, { w: "Central!", s: 35.62, e: 35.92 }
+        ]
+      ];
+
+      // 3. Stage Metadata for the 5 Error -> Fix cards
+      const STAGE_STATES = [
+        { s: 4.42, e: 5.91, step: 1, mode: "err", badge: "✕ ERROR 1 DE 5", main: "1. PASARLE AL 5 MARCADO", sub: "Si está encerrado por dos, te la roban de una" },
+        { s: 5.91, e: 8.33, step: 1, mode: "fix", badge: "✓ SOLUCIÓN 1 DE 5", main: "ÚSALO DE SEÑUELO", sub: "Abre a la banda libre con #15 o salta al 9" },
+
+        { s: 8.33, e: 10.03, step: 2, mode: "err", badge: "✕ ERROR 2 DE 5", main: "2. DESPEJAR POR EL MEDIO", sub: "Regalas el rebote y el remate frontal" },
+        { s: 10.03, e: 13.29, step: 2, mode: "fix", badge: "✓ SOLUCIÓN 2 DE 5", main: "FUERTE, ALTO Y A LA BANDA", sub: "El central no regala tiros por el centro" },
+
+        { s: 13.29, e: 15.58, step: 3, mode: "err", badge: "✕ ERROR 3 DE 5", main: "3. BANDAS QUE NO BAJAN", sub: "Dejan a los 2 defensas contra 4 rivales" },
+        { s: 15.58, e: 17.85, step: 3, mode: "fix", badge: "✓ SOLUCIÓN 3 DE 5", main: "ATACA ARRIBA · DEFIENDE ATRÁS", sub: "El de banda repliega y arma bloque 4-1-1" },
+
+        { s: 17.85, e: 19.57, step: 4, mode: "err", badge: "✕ ERROR 4 DE 5", main: "4. EL 9 ABANDONA EL ÁREA", sub: "Baja siempre a pedirla y deja el área vacía" },
+        { s: 19.57, e: 22.39, step: 4, mode: "fix", badge: "✓ SOLUCIÓN 4 DE 5", main: "FIJA, DESCARGA AL 5 Y PICA", sub: "El 5 asiste filtrado · El 9 define en el área" },
+
+        { s: 22.39, e: 24.29, step: 5, mode: "err", badge: "✕ ERROR 5 DE 5", main: "5. PERDERLA Y BAJAR LA CABEZA", sub: "Te quedas parado y el rival sale solo" },
+        { s: 24.29, e: 28.44, step: 5, mode: "fix", badge: "✓ SOLUCIÓN 5 DE 5", main: "5 SEGUNDOS TRAS PÉRDIDA", sub: "El cercano presiona ya · El segundo tapa el pase" }
+      ];
+
+      const beamL = document.getElementById("beam-left");
+      const beamR = document.getElementById("beam-right");
+      const capBox = document.getElementById("captions-box");
+      const statePill = document.getElementById("state-pill");
+      const headBox = document.getElementById("err-headline-box");
+      const titleMain = document.getElementById("err-title-main");
+      const titleSub = document.getElementById("err-title-sub");
+      const pitchCard = document.getElementById("mini-pitch-card");
+      const heroArena = document.getElementById("hero-arena");
+      const stepEls = [1, 2, 3, 4, 5].map((n) => document.getElementById("step-" + n));
+      const sqEls = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => document.getElementById("sq-" + n));
+
+      let lastCapKey = "";
+      let lastStageKey = "";
+
+      function syncDeterministicFrame(t) {
+        // Snow + Beams
+        const flakes = window.__flakes || [];
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          const y = 12 + ((f.y0 + t * f.speed) % 1890);
+          const x = Math.max(12, Math.min(1060, f.x + Math.sin(t * 1.45 + i) * f.drift));
+          f.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        }
+        beamL.style.transform = `rotate(${(-14 + Math.sin(t * 0.55) * 6).toFixed(2)}deg)`;
+        beamR.style.transform = `rotate(${(14 - Math.sin(t * 0.55 + 1.2) * 6).toFixed(2)}deg)`;
+
+        // Dynamic Error/Fix Header & Step Rail
+        let st = null;
+        for (let i = 0; i < STAGE_STATES.length; i++) {
+          if (t >= STAGE_STATES[i].s && t < STAGE_STATES[i].e) { st = STAGE_STATES[i]; break; }
+        }
+        const stKey = st ? st.step + ":" + st.mode : "none";
+        if (st && stKey !== lastStageKey) {
+          lastStageKey = stKey;
+          const isFix = st.mode === "fix";
+          statePill.textContent = st.badge;
+          statePill.className = isFix ? "state-pill fix-mode" : "state-pill";
+          headBox.className = isFix ? "err-headline-box fix-mode" : "err-headline-box";
+          titleMain.textContent = st.main;
+          titleSub.textContent = st.sub;
+          pitchCard.className = isFix ? "mini-pitch-card fix-glow" : "mini-pitch-card err-glow";
+          heroArena.className = isFix ? "hero-arena fix-mode" : "hero-arena";
+
+          for (let k = 0; k < 5; k++) {
+            const num = k + 1;
+            if (num < st.step) stepEls[k].className = "step-dot is-done";
+            else if (num === st.step) stepEls[k].className = isFix ? "step-dot is-fix" : "step-dot is-error";
+            else stepEls[k].className = "step-dot";
+          }
+        }
+
+        // Joyful staggered bounce for all 10 squad members in ACT 7
+        if (t >= 28.4 && t <= 32.4) {
+          for (let i = 0; i < sqEls.length; i++) {
+            const hop = Math.abs(Math.sin((t - 28.4) * 6.8 + i * 0.65));
+            const rot = Math.sin((t - 28.4) * 5.2 + i * 0.9) * 4.5;
+            sqEls[i].style.transform = `translate3d(0, ${(-hop * 14).toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
+          }
+        }
+
+        // Captions
+        let activePhrase = null;
+        for (let p = 0; p < PHRASES.length; p++) {
+          const ph = PHRASES[p];
+          if (t >= ph[0].s && t <= ph[ph.length - 1].e) { activePhrase = ph; break; }
+        }
+        if (!activePhrase) {
+          if (lastCapKey !== "none") { capBox.style.opacity = "0"; lastCapKey = "none"; }
+          return;
+        }
+        let activeIdx = -1;
+        for (let i = 0; i < activePhrase.length; i++) {
+          if (t >= activePhrase[i].s && t <= activePhrase[i].e) { activeIdx = i; break; }
+        }
+        if (activeIdx === -1) activeIdx = activePhrase.length - 1;
+        const cKey = activePhrase[0].s + ":" + activeIdx;
+        if (cKey === lastCapKey) return;
+        lastCapKey = cKey;
+        capBox.style.opacity = "1";
+        capBox.innerHTML = activePhrase
+          .map((item, idx) => {
+            const cls = idx === activeIdx ? "cap-word active" : idx < activeIdx ? "cap-word spoken" : "cap-word";
+            return `<span class="${cls}">${item.w}</span>`;
+          })
+          .join("");
+      }
+
+      // 4. Master Seekable GSAP Timeline (0 -> 37.8s)
+      const tl = gsap.timeline({
+        paused: true,
+        onUpdate: () => syncDeterministicFrame(tl.time())
+      });
+
+      tl.set("#root", { opacity: 1 }, 0);
+      tl.set("#hud-crest", { opacity: 1 }, 0);
+      tl.to("#root", { opacity: 1, duration: 37.8 }, 0);
+
+      // ===== ACT 1: HOOK POSTER (0.00 - 4.46s) =====
+      tl.fromTo("#hook-ring", { scale: 0.65, opacity: 0 }, { scale: 1.08, opacity: 1, duration: 1.4, repeat: 2, yoyo: true, ease: "sine.inOut" }, 0);
+      tl.fromTo("#hook-line-1", { y: -55, scale: 1.25, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.34, ease: "back.out(1.6)" }, 0);
+      tl.fromTo("#hook-line-2", { y: 55, scale: 1.25, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.36, ease: "back.out(1.6)" }, 0.12);
+      tl.fromTo("#hook-wb1", { x: -100, y: 80, scale: 0.84, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.44, ease: "back.out(1.5)" }, 0.06);
+      tl.fromTo("#hook-grano", { x: 100, y: 80, scale: 0.84, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.44, ease: "back.out(1.5)" }, 0.14);
+      tl.fromTo("#hook-tag", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "back.out(1.5)" }, 0.32);
+      tl.fromTo("#hook-badge-save", { scale: 1.65, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.3, ease: "back.out(1.7)" }, 2.55);
+      tl.to("#hook-heroes", { y: -14, duration: 1.6, repeat: 1, yoyo: true, ease: "sine.inOut" }, 0.9);
+      tl.to("#scene-hook", { opacity: 0, duration: 0.2, ease: "power2.in" }, 4.28);
+
+      // Hide HUD crest cleanly during all 5 pitch/action scenes!
+      tl.to("#hud-crest", { opacity: 0, duration: 0.18 }, 4.32);
+
+      // ===== ACT 2: ERROR 1 -> FIX 1 (4.46 - 8.32s) =====
+      tl.fromTo("#scene-errors", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power2.out" }, 4.44);
+      tl.set("#pitch-e1", { opacity: 1 }, 4.44);
+      tl.set("#p1-err-fx", { opacity: 1 }, 4.44);
+      tl.set("#p1-fix-fx", { opacity: 0 }, 4.44);
+      tl.set("#mini-ball", { attr: { transform: "translate(255, 230)" } }, 4.44);
+      tl.fromTo("#hero-e1-err", { opacity: 0, scale: 0.85, y: 32 }, { opacity: 1, scale: 1, y: 0, duration: 0.24, ease: "back.out(1.5)" }, 4.46);
+      tl.to("#mini-ball", { attr: { transform: "translate(442, 183)" }, duration: 0.72, ease: "power2.inOut" }, 4.86);
+      tl.to("#hero-e1-err", { x: -8, duration: 0.08, repeat: 5, yoyo: true, ease: "sine.inOut" }, 5.2);
+
+      // Fix 1 Pose Swap (5.92s)
+      tl.to("#hero-e1-err", { opacity: 0, scale: 0.88, duration: 0.14 }, 5.88);
+      tl.to("#p1-err-fx", { opacity: 0, duration: 0.14 }, 5.88);
+      tl.to("#p1-fix-fx", { opacity: 1, duration: 0.2 }, 5.94);
+      tl.set("#mini-ball", { attr: { transform: "translate(255, 230)" } }, 5.94);
+      tl.to("#mini-ball", { attr: { transform: "translate(622, 286)" }, duration: 0.75, ease: "power2.out" }, 6.42);
+      tl.to("#mini-ball", { attr: { transform: "translate(736, 162)" }, duration: 0.65, ease: "power2.out" }, 7.38);
+      tl.fromTo("#hero-e1-fix", { opacity: 0, scale: 0.86, y: 38 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.6)" }, 5.92);
+      tl.fromTo("#pose-e1-a", { rotation: -8, x: -30 }, { rotation: 3, x: 0, duration: 0.45, ease: "back.out(1.5)" }, 5.94);
+      tl.fromTo("#pose-e1-b", { x: 42 }, { x: 0, duration: 0.45, ease: "back.out(1.5)" }, 6.02);
+      tl.to("#pose-e1-a", { y: -14, duration: 0.7, repeat: 2, yoyo: true, ease: "sine.inOut" }, 6.35);
+      tl.to("#pose-e1-b", { y: -10, duration: 0.65, repeat: 2, yoyo: true, ease: "sine.inOut" }, 6.45);
+      tl.to(["#hero-e1-fix", "#pitch-e1"], { opacity: 0, duration: 0.14 }, 8.24);
+
+      // ===== ACT 3: ERROR 2 -> FIX 2 (8.34 - 13.28s) =====
+      tl.set("#pitch-e2", { opacity: 1 }, 8.34);
+      tl.set("#p2-err-fx", { opacity: 1 }, 8.34);
+      tl.set("#p2-fix-fx", { opacity: 0 }, 8.34);
+      tl.set("#mini-ball", { attr: { transform: "translate(172, 183)" } }, 8.34);
+      tl.fromTo("#hero-e2-err", { opacity: 0, scale: 0.86, y: 32 }, { opacity: 1, scale: 1, y: 0, duration: 0.24, ease: "back.out(1.5)" }, 8.34);
+      tl.to("#mini-ball", { attr: { transform: "translate(362, 183)" }, duration: 0.72, ease: "power2.inOut" }, 8.95);
+      tl.to("#hero-e2-err", { x: 8, duration: 0.08, repeat: 5, yoyo: true, ease: "sine.inOut" }, 9.35);
+
+      // Fix 2 Pose Swap (10.04s): Acrobatic volley to touchline!
+      tl.to("#hero-e2-err", { opacity: 0, duration: 0.14 }, 9.98);
+      tl.to("#p2-err-fx", { opacity: 0, duration: 0.14 }, 9.98);
+      tl.to("#p2-fix-fx", { opacity: 1, duration: 0.2 }, 10.04);
+      tl.set("#mini-ball", { attr: { transform: "translate(172, 183)" } }, 10.04);
+      tl.to("#mini-ball", { attr: { transform: "translate(565, 42)" }, duration: 1.05, ease: "power2.out" }, 11.45);
+      tl.fromTo("#hero-e2-fix", { opacity: 0, scale: 0.86, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 10.04);
+      tl.fromTo("#pose-e2-a", { rotation: -14, y: 34 }, { rotation: 4, y: -12, duration: 0.55, ease: "back.out(1.6)" }, 10.06);
+      tl.to("#pose-e2-a", { y: -22, rotation: 8, duration: 0.85, repeat: 2, yoyo: true, ease: "sine.inOut" }, 10.7);
+      tl.to("#pose-e2-b", { y: -12, x: 10, duration: 0.8, repeat: 2, yoyo: true, ease: "sine.inOut" }, 10.75);
+      tl.to(["#hero-e2-fix", "#pitch-e2"], { opacity: 0, duration: 0.14 }, 13.18);
+
+      // ===== ACT 4: ERROR 3 -> FIX 3 (13.30 - 17.84s) =====
+      tl.set("#pitch-e3", { opacity: 1 }, 13.3);
+      tl.set("#p3-err-fx", { opacity: 1 }, 13.3);
+      tl.set("#p3-fix-fx", { opacity: 0 }, 13.3);
+      tl.set("#p3-wing-top", { attr: { transform: "translate(650, 66)" } }, 13.3);
+      tl.set("#p3-wing-bot", { attr: { transform: "translate(650, 300)" } }, 13.3);
+      tl.set("#mini-ball", { attr: { transform: "translate(358, 152)" } }, 13.3);
+      tl.fromTo("#hero-e3-err", { opacity: 0, scale: 0.86, y: 32 }, { opacity: 1, scale: 1, y: 0, duration: 0.24, ease: "back.out(1.5)" }, 13.3);
+      tl.to("#mini-ball", { attr: { transform: "translate(230, 118)" }, duration: 0.9, ease: "power2.inOut" }, 13.95);
+      tl.to("#hero-e3-err", { x: -8, duration: 0.08, repeat: 6, yoyo: true, ease: "sine.inOut" }, 14.55);
+
+      // Fix 3 Pose Swap (15.60s): 4-player recovery wall!
+      tl.to("#hero-e3-err", { opacity: 0, duration: 0.14 }, 15.52);
+      tl.to("#p3-err-fx", { opacity: 0, duration: 0.14 }, 15.52);
+      tl.to("#p3-fix-fx", { opacity: 1, duration: 0.2 }, 15.6);
+      tl.to("#p3-wing-top", { attr: { transform: "translate(256, 86)" }, duration: 1.05, ease: "power2.out" }, 15.68);
+      tl.to("#p3-wing-bot", { attr: { transform: "translate(256, 280)" }, duration: 1.05, ease: "power2.out" }, 15.68);
+      tl.fromTo("#hero-e3-fix", { opacity: 0, scale: 0.86, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.6)" }, 15.6);
+      tl.fromTo("#pose-e3-a", { x: -40 }, { x: 0, duration: 0.4, ease: "back.out(1.5)" }, 15.62);
+      tl.fromTo("#pose-e3-b", { y: 40, rotation: -10 }, { y: -12, rotation: 3, duration: 0.45, ease: "back.out(1.6)" }, 15.66);
+      tl.fromTo("#pose-e3-c", { y: 34 }, { y: -8, duration: 0.45, ease: "back.out(1.5)" }, 15.7);
+      tl.fromTo("#pose-e3-d", { x: 40 }, { x: 0, duration: 0.4, ease: "back.out(1.5)" }, 15.74);
+      tl.to(["#hero-e3-fix", "#pitch-e3"], { opacity: 0, duration: 0.14 }, 17.74);
+
+      // ===== ACT 5: ERROR 4 -> FIX 4 (17.86 - 22.38s) — #5 ASISTE, #9 DEFINE! =====
+      tl.set("#pitch-e4", { opacity: 1 }, 17.86);
+      tl.set("#p4-err-fx", { opacity: 1 }, 17.86);
+      tl.set("#p4-fix-fx", { opacity: 0 }, 17.86);
+      tl.set("#p4-9", { attr: { transform: "translate(725, 183)" } }, 17.86);
+      tl.set("#mini-ball", { attr: { transform: "translate(520, 183)" } }, 17.86);
+      tl.fromTo("#hero-e4-err", { opacity: 0, scale: 0.86, y: 32 }, { opacity: 1, scale: 1, y: 0, duration: 0.24, ease: "back.out(1.5)" }, 17.86);
+      tl.to("#p4-9", { attr: { transform: "translate(495, 183)" }, duration: 0.9, ease: "power2.inOut" }, 18.42);
+      tl.to("#hero-e4-err", { x: 7, duration: 0.08, repeat: 5, yoyo: true, ease: "sine.inOut" }, 18.88);
+
+      // Fix 4 Pose Swap (19.58s): #9 fixes CBs -> lays off to #5 -> #5 assists -> #9 diving header goal!
+      tl.to("#hero-e4-err", { opacity: 0, duration: 0.14 }, 19.52);
+      tl.to("#p4-err-fx", { opacity: 0, duration: 0.14 }, 19.52);
+      tl.to("#p4-fix-fx", { opacity: 1, duration: 0.2 }, 19.58);
+      tl.set("#p4-9", { attr: { transform: "translate(686, 183)" } }, 19.58);
+      tl.set("#mini-ball", { attr: { transform: "translate(675, 183)" } }, 19.58);
+      tl.to("#mini-ball", { attr: { transform: "translate(534, 183)" }, duration: 0.52, ease: "power2.out" }, 20.55);
+      tl.to("#p4-9", { attr: { transform: "translate(806, 152)" }, duration: 0.75, ease: "power2.out" }, 21.15);
+      tl.to("#mini-ball", { attr: { transform: "translate(806, 152)" }, duration: 0.65, ease: "power2.out" }, 21.2);
+      tl.to("#mini-ball", { attr: { transform: "translate(894, 178)" }, duration: 0.35, ease: "power2.in" }, 21.92);
+      tl.fromTo("#hero-e4-fix", { opacity: 0, scale: 0.86, y: 38 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.6)" }, 19.58);
+      tl.fromTo("#pose-e4-a", { x: -34, rotation: -6 }, { x: 0, rotation: 2, duration: 0.45, ease: "back.out(1.5)" }, 19.62);
+      tl.fromTo("#pose-e4-b", { x: 48, y: 24, rotation: -8 }, { x: 0, y: -16, rotation: 5, duration: 0.55, ease: "back.out(1.7)" }, 20.5);
+      tl.to("#pose-e4-b", { y: -26, rotation: 9, duration: 0.55, repeat: 1, yoyo: true, ease: "sine.inOut" }, 21.25);
+      tl.to(["#hero-e4-fix", "#pitch-e4"], { opacity: 0, duration: 0.14 }, 22.28);
+
+      // ===== ACT 6: ERROR 5 -> FIX 5 (22.40 - 28.42s) — 5 SECONDS PRESS =====
+      tl.set("#pitch-e5", { opacity: 1 }, 22.4);
+      tl.set("#p5-err-fx", { opacity: 1 }, 22.4);
+      tl.set("#p5-fix-fx", { opacity: 0 }, 22.4);
+      tl.set("#p5-20", { attr: { transform: "translate(658, 136)" } }, 22.4);
+      tl.set("#p5-23", { attr: { transform: "translate(490, 264)" } }, 22.4);
+      tl.set("#mini-ball", { attr: { transform: "translate(555, 175)" } }, 22.4);
+      tl.fromTo("#hero-e5-err", { opacity: 0, scale: 0.86, y: 32 }, { opacity: 1, scale: 1, y: 0, duration: 0.24, ease: "back.out(1.5)" }, 22.4);
+      tl.to("#mini-ball", { attr: { transform: "translate(325, 175)" }, duration: 1.0, ease: "power2.inOut" }, 23.02);
+
+      // Fix 5A (24.30s): Volante reacts immediately + {{REF0_NAME}} cuts passing lane
+      tl.to("#hero-e5-err", { opacity: 0, duration: 0.14 }, 24.24);
+      tl.to("#p5-err-fx", { opacity: 0, duration: 0.14 }, 24.24);
+      tl.to("#p5-fix-fx", { opacity: 1, duration: 0.2 }, 24.3);
+      tl.set("#mini-ball", { attr: { transform: "translate(555, 175)" } }, 24.3);
+      tl.to("#p5-20", { attr: { transform: "translate(585, 162)" }, duration: 0.78, ease: "power2.out" }, 24.42);
+      tl.to("#p5-23", { attr: { transform: "translate(432, 186)" }, duration: 0.85, ease: "power2.out" }, 24.62);
+      tl.fromTo("#hero-e5-fix-a", { opacity: 0, scale: 0.86, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.6)" }, 24.3);
+      tl.to("#pose-e5-a1", { y: -12, duration: 0.65, repeat: 1, yoyo: true, ease: "sine.inOut" }, 24.62);
+
+      // Fix 5B (26.20s): Volante airplane sprint celebrating the immediate press!
+      tl.to("#hero-e5-fix-a", { opacity: 0, duration: 0.14 }, 26.12);
+      tl.fromTo("#hero-e5-fix-b", { opacity: 0, scale: 0.86, y: 34 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.7)" }, 26.2);
+      tl.fromTo("#pose-e5-b1", { x: -30, rotation: -6 }, { x: 0, rotation: 3, duration: 0.5, ease: "back.out(1.6)" }, 26.22);
+      tl.to("#pose-e5-b1", { y: -16, duration: 0.65, repeat: 2, yoyo: true, ease: "sine.inOut" }, 26.72);
+      tl.to("#pose-e5-b2", { y: -10, x: -8, duration: 0.65, repeat: 2, yoyo: true, ease: "sine.inOut" }, 26.78);
+      tl.to(["#scene-errors", "#hero-e5-fix-b", "#pitch-e5"], { opacity: 0, duration: 0.2 }, 28.24);
+
+      // ===== ACT 7: REGLA DE ORO — ALL 10 CHARACTERS (28.44 - 32.32s) =====
+      tl.to("#hud-crest", { opacity: 1, duration: 0.22 }, 28.42);
+      tl.to("#scene-rule", { opacity: 1, duration: 0.24 }, 28.44);
+      tl.fromTo("#rule-bg-word", { scale: 1.15, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34, ease: "back.out(1.4)" }, 28.46);
+      tl.fromTo("#squad-showcase .squad-member", { y: 70, scale: 0.78, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.36, stagger: 0.04, ease: "back.out(1.6)" }, 28.48);
+      tl.fromTo("#rule-card", { y: 55, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: "back.out(1.4)" }, 28.62);
+      tl.to("#scene-rule", { opacity: 0, duration: 0.2 }, 32.16);
+
+      // Hide HUD crest before Outro so ONLY single centered giant crest shines!
+      tl.to("#hud-crest", { opacity: 0, duration: 0.2 }, 32.24);
+
+      // ===== ACT 8: OUTRO CTA (32.34 - 37.80s) =====
+      tl.to("#scene-outro", { opacity: 1, duration: 0.24 }, 32.34);
+      tl.fromTo("#outro-crest", { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.6)" }, 32.36);
+      tl.fromTo("#outro-trio", { y: 38, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "back.out(1.4)" }, 32.48);
+      tl.to("#outro-trio", { y: -14, duration: 1.05, repeat: 3, yoyo: true, ease: "sine.inOut" }, 32.88);
+      tl.fromTo("#outro-cta", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "back.out(1.3)" }, 32.6);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+      syncDeterministicFrame(0);
+    </script>
+  </body>
+</html>

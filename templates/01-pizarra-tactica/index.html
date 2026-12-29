@@ -1,0 +1,1501 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>{{SERIES_NAME}} Ep. 01 — El 5 marcado: 3 formas de salir (v5 · 42.2s)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --royal-deep: {{PRIMARY_DEEP}};
+        --royal-mid: {{PRIMARY_MID}};
+        --royal-bright: {{PRIMARY_BRIGHT}};
+        --yellow: {{ACCENT_COLOR}};
+        --gold: #e0a340;
+        --red: {{DANGER_COLOR}};
+        --white: #ffffff;
+        --font-display: "Bebas Neue", sans-serif;
+        --font-ui: "Montserrat", sans-serif;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--royal-deep);
+        font-family: var(--font-ui);
+        color: var(--white);
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 22%, #1842a8 0%, #0b2468 48%, #061338 100%);
+      }
+
+      .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+
+      /* ===== ATMOSPHERE ===== */
+      .stadium-glow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 680px 420px at 18% 8%, rgba(255, 241, 1, 0.16), transparent 70%),
+          radial-gradient(ellipse 720px 440px at 84% 10%, rgba(120, 170, 255, 0.26), transparent 70%),
+          radial-gradient(ellipse 900px 520px at 50% 96%, rgba(6, 15, 48, 0.92), transparent 72%);
+      }
+      .light-beam {
+        position: absolute;
+        top: -120px;
+        width: 340px;
+        height: 1150px;
+        pointer-events: none;
+        opacity: 0.12;
+        background: linear-gradient(180deg, rgba(255, 241, 1, 0.65) 0%, rgba(120, 180, 255, 0.15) 55%, transparent 100%);
+        transform-origin: top center;
+      }
+      #beam-left { left: 40px; }
+      #beam-right { right: 40px; }
+      .bokeh-layer, .snow-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+      .bokeh-dot { position: absolute; border-radius: 50%; filter: blur(18px); opacity: 0.25; }
+      .snowflake { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.88); box-shadow: 0 0 8px rgba(255, 255, 255, 0.65); }
+
+      /* ===== HUD (CREST BIGGER & SHARPER, HIDDEN ON PITCH SCENES) ===== */
+      #hud {
+        position: absolute;
+        inset: auto;
+        top: 124px;
+        left: 60px;
+        right: 60px;
+        width: auto;
+        height: auto;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: none;
+        overflow: visible;
+      }
+      .hud-left { display: flex; flex-direction: column; gap: 8px; }
+      .brand-kicker {
+        display: inline-flex;
+        align-items: center;
+        width: fit-content;
+        background: var(--yellow);
+        color: var(--royal-deep);
+        font-family: var(--font-display);
+        font-size: 38px;
+        letter-spacing: 0.08em;
+        padding: 5px 18px 2px 18px;
+        border-radius: 9px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      }
+      .brand-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-ui);
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: #e8f0ff;
+        text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+      }
+      .brand-meta .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); }
+      .tricolor-bar { display: flex; width: 240px; height: 7px; border-radius: 4px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); }
+      .tricolor-bar span:nth-child(1) { flex: 2; background: var(--yellow); }
+      .tricolor-bar span:nth-child(2) { flex: 1; background: #1c56d9; }
+      .tricolor-bar span:nth-child(3) { flex: 1; background: var(--red); }
+
+      .crest-float { width: 176px; height: 150px; display: flex; align-items: center; justify-content: center; }
+      .crest-float img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        image-rendering: -webkit-optimize-contrast;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.52)) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.72));
+      }
+
+      /* ===== ACT 1: HOOK POSTER (0.0 - 4.75s) ===== */
+      #scene-hook { z-index: 10; }
+      .poster-pulse-ring {
+        position: absolute;
+        top: 520px;
+        left: 190px;
+        width: 700px;
+        height: 700px;
+        border-radius: 50%;
+        border: 5px solid rgba(255, 241, 1, 0.3);
+        box-shadow: 0 0 80px rgba(255, 241, 1, 0.16), inset 0 0 60px rgba(255, 241, 1, 0.1);
+        pointer-events: none;
+      }
+      .poster-bg-type {
+        position: absolute;
+        top: 315px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: var(--font-display);
+        font-size: 256px;
+        line-height: 0.85;
+        letter-spacing: 0.03em;
+        color: var(--white);
+        text-shadow: 0 18px 54px rgba(4, 12, 38, 0.78);
+        pointer-events: none;
+      }
+      .poster-bg-type .accent-line { color: var(--yellow); }
+      .hook-hero-wrap {
+        position: absolute;
+        top: 475px;
+        left: 205px;
+        width: 670px;
+        height: 775px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        z-index: 8;
+      }
+      .hook-hero-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 28px 46px rgba(4, 10, 34, 0.85)); }
+      .hook-badge-3 {
+        position: absolute;
+        top: 935px;
+        right: 54px;
+        z-index: 16;
+        background: var(--yellow);
+        color: var(--royal-deep);
+        border: 5px solid var(--royal-deep);
+        font-family: var(--font-display);
+        font-size: 54px;
+        letter-spacing: 0.05em;
+        padding: 10px 28px 5px 28px;
+        border-radius: 16px;
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62);
+      }
+      .player-tag {
+        position: absolute;
+        top: 1218px;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        width: fit-content;
+        z-index: 15;
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        background: #040d29;
+        border: 4px solid var(--yellow);
+        border-radius: 999px;
+        padding: 10px 34px 8px 34px;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      }
+      .player-tag .num { font-family: var(--font-display); font-size: 52px; color: var(--yellow); line-height: 1; }
+      .player-tag .label { font-family: var(--font-display); font-size: 46px; color: var(--white); letter-spacing: 0.06em; line-height: 1; }
+
+      /* ===== ACT 2-6: LIVE 3D PITCH (4.75 - 32.8s) ===== */
+      #scene-board { z-index: 20; opacity: 0; }
+      .board-stage {
+        position: absolute;
+        top: 300px;
+        left: 52px;
+        width: 976px;
+        height: 1105px;
+        border-radius: 34px;
+        overflow: hidden;
+        background: #0a2057;
+        border: 4px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 32px 84px rgba(0, 0, 0, 0.68);
+      }
+      .stands-strip {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 122px;
+        background: linear-gradient(180deg, #06143a 0%, #0b2468 65%, #12378f 100%);
+        border-bottom: 4px solid var(--yellow);
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+      }
+      .match-scoreboard {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: rgba(4, 14, 42, 0.95);
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-radius: 14px;
+        padding: 8px 18px;
+        font-family: var(--font-display);
+        font-size: 36px;
+        letter-spacing: 0.06em;
+      }
+      .sb-team.caf { color: var(--yellow); }
+      .sb-score { background: #143694; color: var(--white); padding: 2px 14px 0 14px; border-radius: 8px; }
+
+      .phase-wrap { position: relative; height: 58px; display: flex; align-items: center; }
+      .phase-pill {
+        position: absolute;
+        right: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        padding: 8px 20px 5px 20px;
+        border-radius: 12px;
+        font-family: var(--font-display);
+        font-size: 36px;
+        letter-spacing: 0.05em;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+      }
+      #phase-bad { background: var(--red); color: var(--white); border: 3px solid var(--white); opacity: 1; }
+      #phase-opt1, #phase-opt2, #phase-opt3 { background: var(--yellow); color: var(--royal-deep); border: 3px solid var(--royal-deep); }
+      .opt-num { background: var(--royal-deep); color: var(--yellow); padding: 1px 10px 0 10px; border-radius: 7px; }
+
+      #pitch-viewport { position: absolute; top: 122px; left: 0; width: 976px; height: 983px; overflow: hidden; }
+      #pitch-camera { position: relative; width: 976px; height: 983px; transform-origin: 488px 490px; }
+      #pitch-svg { position: absolute; top: 0; left: 0; width: 976px; height: 983px; }
+      .pitch-actors { position: absolute; top: 0; left: 0; width: 976px; height: 983px; pointer-events: none; }
+
+      .actor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 96px;
+        height: 124px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+      }
+      .actor.hero { width: 116px; height: 148px; z-index: 16; }
+      .actor.ref { width: 92px; height: 112px; z-index: 18; }
+      .actor-shadow { position: absolute; bottom: 12px; width: 68%; height: 15px; border-radius: 50%; background: rgba(4, 18, 10, 0.58); filter: blur(4px); }
+      .actor-ring { position: absolute; bottom: 6px; width: 108px; height: 38px; border-radius: 50%; border: 5px solid var(--yellow); box-shadow: 0 0 18px rgba(255, 241, 1, 0.85); }
+      .actor-body { position: relative; width: 100%; height: 100%; transform-origin: 50% 88%; }
+      .actor-body img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.55)); }
+      .actor-body img.mood-sad { opacity: 0; }
+
+      /* UPGRADED LARGER, HIGH-CONTRAST NAME TAGS */
+      .actor-tag {
+        position: absolute;
+        bottom: -28px;
+        z-index: 25;
+        white-space: nowrap;
+        background: #040d29;
+        border: 3px solid #ffffff;
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-size: 34px;
+        line-height: 1;
+        letter-spacing: 0.05em;
+        padding: 5px 14px 2px 14px;
+        border-radius: 9px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.88);
+      }
+      .actor.hero .actor-tag { border: 3.5px solid var(--yellow); color: var(--yellow); font-size: 36px; padding: 6px 16px 3px 16px; }
+      .actor.key .actor-tag { border: 3px solid var(--yellow); color: var(--yellow); }
+
+      .whistle-bubble {
+        position: absolute;
+        top: -40px;
+        left: 8px;
+        background: var(--yellow);
+        color: var(--royal-deep);
+        font-family: var(--font-display);
+        font-size: 34px;
+        padding: 4px 14px 2px 14px;
+        border-radius: 10px;
+        border: 3px solid var(--royal-deep);
+        white-space: nowrap;
+        opacity: 0;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      }
+      .whistle-ring { position: absolute; top: 10px; left: 8px; width: 78px; height: 78px; border-radius: 50%; border: 4px solid var(--yellow); opacity: 0; pointer-events: none; }
+
+      #sparks-layer { position: absolute; inset: 0; z-index: 34; pointer-events: none; overflow: hidden; }
+      .spark { position: absolute; width: 14px; height: 14px; border-radius: 3px; opacity: 0; }
+
+      .board-banner {
+        position: absolute;
+        top: 148px;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        width: fit-content;
+        z-index: 36;
+        font-family: var(--font-display);
+        letter-spacing: 0.05em;
+        padding: 10px 40px 4px 40px;
+        border-radius: 18px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+        opacity: 0;
+        pointer-events: none;
+      }
+      #mistake-banner { background: var(--red); color: var(--white); font-size: 76px; border: 5px solid var(--white); }
+      #goal-overlay { background: var(--yellow); color: var(--royal-deep); font-size: 82px; border: 6px solid var(--white); }
+      #opt2-banner { background: var(--royal-deep); color: var(--yellow); font-size: 74px; border: 5px solid var(--yellow); }
+      #opt3-banner { background: var(--royal-deep); color: var(--yellow); font-size: 74px; border: 5px solid var(--yellow); }
+
+      #rewind-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 38;
+        background: repeating-linear-gradient(
+          180deg,
+          rgba(7, 25, 74, 0.58) 0px,
+          rgba(7, 25, 74, 0.58) 4px,
+          rgba(18, 52, 136, 0.44) 4px,
+          rgba(18, 52, 136, 0.44) 8px
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .rewind-banner {
+        background: var(--yellow);
+        color: var(--royal-deep);
+        font-family: var(--font-display);
+        font-size: 98px;
+        letter-spacing: 0.08em;
+        padding: 16px 48px 10px 48px;
+        border-radius: 20px;
+        border: 5px solid var(--white);
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+      }
+
+      /* ===== ACT 7: REGLA DE ORO POSTER (32.8 - 36.65s) ===== */
+      #scene-rule { z-index: 30; opacity: 0; }
+      .rule-bg-word {
+        position: absolute;
+        top: 315px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: var(--font-display);
+        font-size: 250px;
+        line-height: 0.85;
+        letter-spacing: 0.03em;
+        color: rgba(255, 255, 255, 0.92);
+        text-shadow: 0 18px 50px rgba(4, 12, 38, 0.7);
+      }
+      .rule-hero-wrap {
+        position: absolute;
+        top: 400px;
+        left: 230px;
+        width: 620px;
+        height: 670px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        z-index: 8;
+      }
+      .rule-hero-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 28px 46px rgba(4, 10, 32, 0.8)); }
+      .rule-card {
+        position: absolute;
+        top: 995px;
+        left: 66px;
+        right: 66px;
+        z-index: 14;
+        background: rgba(7, 25, 74, 0.96);
+        border: 5px solid var(--yellow);
+        border-radius: 30px;
+        padding: 24px 32px 26px 32px;
+        text-align: center;
+        box-shadow: 0 26px 64px rgba(0, 0, 0, 0.66);
+      }
+      .rule-eyebrow {
+        display: inline-block;
+        background: var(--yellow);
+        color: var(--royal-deep);
+        font-family: var(--font-display);
+        font-size: 36px;
+        letter-spacing: 0.08em;
+        padding: 4px 20px 1px 20px;
+        border-radius: 9px;
+        margin-bottom: 12px;
+      }
+      .rule-headline { font-family: var(--font-display); font-size: 58px; line-height: 0.98; color: var(--white); letter-spacing: 0.03em; margin-bottom: 16px; }
+      .rule-headline span { color: var(--yellow); }
+      .rule-list { display: flex; gap: 12px; }
+      .rule-pill {
+        flex: 1;
+        background: rgba(18, 52, 136, 0.85);
+        border: 2px solid rgba(255, 241, 1, 0.6);
+        border-radius: 14px;
+        padding: 10px 8px;
+        font-family: var(--font-display);
+        font-size: 32px;
+        line-height: 1.04;
+        color: var(--white);
+        letter-spacing: 0.03em;
+      }
+      .rule-pill span { display: block; color: var(--yellow); font-size: 30px; }
+
+      /* ===== ACT 8: OUTRO CTA (36.65 - 42.2s) — BIG CRISP CREST, ZERO URL ===== */
+      #scene-outro { z-index: 35; opacity: 0; }
+      .outro-center { position: absolute; top: 280px; left: 60px; right: 60px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+      .outro-crest { width: 332px; height: 272px; display: flex; align-items: center; justify-content: center; }
+      .outro-crest img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        image-rendering: -webkit-optimize-contrast;
+        filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.58)) drop-shadow(0 18px 36px rgba(0, 0, 0, 0.74));
+      }
+      .outro-hero-row { display: flex; align-items: center; justify-content: center; gap: 26px; }
+      .outro-avatar { width: 245px; height: 268px; display: flex; align-items: flex-end; justify-content: center; }
+      .outro-avatar img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.65)); }
+      .outro-title-block .kicker { font-family: var(--font-display); font-size: 44px; color: var(--yellow); letter-spacing: 0.08em; }
+      .outro-title-block .big { font-family: var(--font-display); font-size: 112px; line-height: 0.88; color: var(--white); letter-spacing: 0.03em; }
+      .outro-cta-box {
+        width: 100%;
+        background: rgba(7, 25, 74, 0.94);
+        border: 5px solid var(--yellow);
+        border-radius: 28px;
+        padding: 30px 34px;
+        text-align: center;
+        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.6);
+      }
+      .outro-cta-main { font-family: var(--font-display); font-size: 64px; line-height: 0.98; letter-spacing: 0.03em; color: var(--white); }
+      .outro-cta-main span { color: var(--yellow); }
+      .outro-cta-sub { margin-top: 14px; font-family: var(--font-ui); font-size: 28px; font-weight: 700; color: #dbeafe; line-height: 1.35; }
+      .outro-footer-tag { font-family: var(--font-display); font-size: 36px; letter-spacing: 0.09em; color: #cbd5e1; }
+
+      /* ===== ALWAYS-ON WORD-BY-WORD CAPTIONS (NO OPENING  / ) ===== */
+      #captions-wrap {
+        position: absolute;
+        inset: auto;
+        bottom: 245px;
+        left: 54px;
+        right: 54px;
+        width: auto;
+        height: auto;
+        z-index: 80;
+        display: flex;
+        justify-content: center;
+        pointer-events: none;
+        overflow: visible;
+      }
+      #captions-box {
+        max-width: 970px;
+        background: rgba(6, 17, 52, 0.92);
+        border: 3px solid rgba(255, 241, 1, 0.55);
+        border-radius: 22px;
+        padding: 18px 30px;
+        text-align: center;
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+        line-height: 1.24;
+        opacity: 0;
+      }
+      .cap-word {
+        display: inline-block;
+        margin: 0 10px;
+        font-family: var(--font-ui);
+        font-size: 40px;
+        font-weight: 900;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.74);
+        text-shadow: 0 3px 10px rgba(0, 0, 0, 0.72);
+      }
+      .cap-word.spoken { color: var(--white); }
+      .cap-word.active { color: var(--yellow); margin: 0 15px; transform: scale(1.08); }
+    
+      /* ===== SEASON 1 MASTER POLISH OVERRIDES ===== */
+      /* 1) Official unmodified {{CLUB_NAME}} crest on crisp white medal (zero white artifacts) */
+      .crest-float {
+        width: 174px !important;
+        height: 152px !important;
+        background: #ffffff !important;
+        border: 4.5px solid var(--yellow) !important;
+        border-radius: 26px !important;
+        padding: 6px 8px !important;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.62) !important;
+      }
+      .crest-float img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+        filter: none !important;
+      }
+      .outro-crest {
+        width: 344px !important;
+        height: 294px !important;
+        background: #ffffff !important;
+        border: 6px solid var(--yellow) !important;
+        border-radius: 42px !important;
+        padding: 14px 18px !important;
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72) !important;
+      }
+      .outro-crest img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+        filter: none !important;
+      }
+
+      /* 2) Portada 100% legible — ZERO characters covering ANY letter of the title! */
+      .poster-bg-type {
+        top: 280px !important;
+        left: 44px !important;
+        right: 44px !important;
+        font-size: 142px !important;
+        line-height: 0.89 !important;
+        z-index: 18 !important;
+        text-shadow: 0 14px 38px rgba(4, 12, 38, 0.88) !important;
+      }
+      .hook-hero-wrap {
+        top: 552px !important;
+        left: 190px !important;
+        width: 700px !important;
+        height: 625px !important;
+        z-index: 10 !important;
+      }
+      .duo-heroes {
+        top: 554px !important;
+        left: 34px !important;
+        right: 34px !important;
+        height: 622px !important;
+        z-index: 10 !important;
+      }
+      .hero-slot {
+        width: 485px !important;
+        height: 610px !important;
+      }
+      .player-tag {
+        top: 1196px !important;
+        z-index: 20 !important;
+        background: #040d29 !important;
+      }
+      .hook-badge-3, .hook-badge-save {
+        top: 1298px !important;
+        left: 0 !important;
+        right: 0 !important;
+        margin: 0 auto !important;
+        transform: none !important;
+        font-size: 48px !important;
+        padding: 8px 28px 4px 28px !important;
+        z-index: 20 !important;
+      }
+
+      /* 3) Rule screen 100% legible — title cleanly above character! */
+      .rule-bg-word {
+        top: 284px !important;
+        font-size: 132px !important;
+        line-height: 0.9 !important;
+        z-index: 16 !important;
+      }
+      .rule-hero-wrap {
+        top: 426px !important;
+        left: 230px !important;
+        width: 620px !important;
+        height: 545px !important;
+        z-index: 10 !important;
+      }
+      .rule-duo-wrap {
+        top: 432px !important;
+        height: 535px !important;
+        z-index: 10 !important;
+      }
+      .rule-duo-wrap img {
+        height: 515px !important;
+      }
+      .rule-card {
+        top: 985px !important;
+        background: #040d29 !important;
+        border: 5.5px solid var(--yellow) !important;
+      }
+
+      /* 4) Bigger, crisper, high-contrast pitch labels (zero cutoffs!) */
+      .actor-tag {
+        font-size: 25px !important;
+        padding: 4px 12px 2px 12px !important;
+        background: #040d29 !important;
+        border: 3px solid #ffffff !important;
+        color: #ffffff !important;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.88) !important;
+        white-space: nowrap !important;
+      }
+      .actor-tag.star, .actor.protagonist .actor-tag {
+        border-color: var(--yellow) !important;
+        color: var(--yellow) !important;
+      }
+      .outro-avatar {
+        width: 270px !important;
+        height: 300px !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="42.2" data-width="1080" data-height="1920">
+      <audio
+        id="master-audio"
+        src="assets/audio-master.mp3"
+        data-start="0"
+        data-duration="42.2"
+        data-has-audio="true"
+        data-track-index="9"
+      ></audio>
+
+      <!-- Atmosphere Layer -->
+      <div id="atmosphere" class="clip" data-start="0" data-duration="42.2" data-track-index="0">
+        <div class="stadium-glow"></div>
+        <div class="light-beam" id="beam-left" data-layout-allow-overflow></div>
+        <div class="light-beam" id="beam-right" data-layout-allow-overflow></div>
+        <div class="bokeh-layer" id="bokeh-layer" data-layout-allow-overflow></div>
+        <div class="snow-layer" id="snow-layer" data-layout-allow-overflow></div>
+      </div>
+
+      <!-- Persistent HUD (Crest bigger & sharper, hidden during pitch board!) -->
+      <div id="hud" class="clip" data-start="0" data-duration="42.2" data-track-index="7">
+        <div class="hud-left" data-layout-allow-safe-zone>
+          <div class="brand-kicker" data-layout-allow-safe-zone>{{SERIES_NAME}}</div>
+          <div class="brand-meta" data-layout-allow-safe-zone>
+            <span class="dot"></span>
+            <span data-layout-allow-safe-zone>FÚTBOL 7 · 3 FORMAS DE SALIR</span>
+          </div>
+          <div class="tricolor-bar"><span></span><span></span><span></span></div>
+        </div>
+        <div class="crest-float" id="hud-crest">
+          <img src="assets/logo.png" alt="{{CLUB_NAME}}" />
+        </div>
+      </div>
+
+      <!-- ACT 1: HOOK POSTER (0.0 - 4.75s) -->
+      <div id="scene-hook" class="clip" data-start="0" data-duration="4.8" data-track-index="1">
+        <div class="poster-pulse-ring" id="hook-ring"></div>
+        <div class="poster-bg-type" id="hook-title" data-layout-allow-occlusion data-layout-allow-safe-zone>
+          <div id="hook-line-1" data-layout-allow-occlusion data-layout-allow-safe-zone>EL 5</div>
+          <div id="hook-line-2" class="accent-line" data-layout-allow-occlusion data-layout-allow-safe-zone>MARCADO</div>
+        </div>
+        <div class="hook-hero-wrap" id="hook-hero">
+          <img src="assets/dm5-cover.png" alt="{{DM5_NAME}} 23 sufriendo" />
+        </div>
+        <div class="hook-badge-3" id="hook-badge-3" data-layout-allow-safe-zone>3 SALIDAS · 1 PROHIBIDA</div>
+        <div class="player-tag" id="hook-tag" data-layout-allow-safe-zone>
+          <span class="num" data-layout-allow-safe-zone>#23</span>
+          <span class="label" data-layout-allow-safe-zone>{{DM5_NAME}}</span>
+        </div>
+      </div>
+
+      <!-- ACT 2-6: LIVE 3D PITCH — LA PROHIBIDA + OPCIÓN 1, 2 Y 3 (4.75 - 32.8s) -->
+      <div id="scene-board" class="clip" data-start="4.7" data-duration="28.15" data-track-index="2">
+        <div class="board-stage">
+          <div class="stands-strip">
+            <div class="match-scoreboard" data-layout-allow-safe-zone>
+              <span class="sb-team caf" data-layout-allow-safe-zone>PIZARRA</span>
+              <span class="sb-score" id="sb-score" data-layout-allow-safe-zone>FÚTBOL 7</span>
+            </div>
+            <div class="phase-wrap">
+              <div class="phase-pill" id="phase-bad" data-layout-allow-safe-zone>✕ LA PROHIBIDA</div>
+              <div class="phase-pill" id="phase-opt1" data-layout-allow-safe-zone><span class="opt-num">1/3</span> LATERAL LIBRE</div>
+              <div class="phase-pill" id="phase-opt2" data-layout-allow-safe-zone><span class="opt-num">2/3</span> 5 ENTRE CENTRALES</div>
+              <div class="phase-pill" id="phase-opt3" data-layout-allow-safe-zone><span class="opt-num">3/3</span> SALTAR AL 9</div>
+            </div>
+          </div>
+
+          <div id="pitch-viewport" data-layout-allow-overflow>
+            <div id="pitch-camera" data-layout-allow-overflow>
+              <svg id="pitch-svg" viewBox="0 0 976 983" xmlns="http://www.w3.org/2000/svg" data-layout-allow-overflow>
+                <defs>
+                  <linearGradient id="turfGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#156b3c" />
+                    <stop offset="50%" stop-color="#197b45" />
+                    <stop offset="100%" stop-color="#115932" />
+                  </linearGradient>
+                  <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                  <marker id="arrowRed" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M0,1 L11,6 L0,11 z" fill="#EB1F24" />
+                  </marker>
+                  <marker id="arrowYellow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M0,1 L11,6 L0,11 z" fill="#FFF101" />
+                  </marker>
+                  <marker id="arrowWhite" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M0,1 L11,6 L0,11 z" fill="#FFFFFF" />
+                  </marker>
+                </defs>
+
+                <!-- 3/4 Perspective Pitch -->
+                <polygon points="94,30 882,30 956,950 20,950" fill="url(#turfGrad)" />
+                <polygon points="84,144 892,144 902,256 74,256" fill="rgba(255,255,255,0.045)" />
+                <polygon points="64,370 912,370 922,484 54,484" fill="rgba(255,255,255,0.045)" />
+                <polygon points="44,602 932,602 942,718 34,718" fill="rgba(255,255,255,0.045)" />
+                <polygon points="26,836 950,836 956,950 20,950" fill="rgba(255,255,255,0.045)" />
+
+                <polygon points="94,30 882,30 956,950 20,950" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="5" />
+                <g id="top-goal">
+                  <rect x="404" y="6" width="168" height="24" fill="rgba(255,255,255,0.18)" stroke="#FFFFFF" stroke-width="5" rx="3" />
+                  <line x1="432" y1="6" x2="432" y2="30" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+                  <line x1="460" y1="6" x2="460" y2="30" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+                  <line x1="488" y1="6" x2="488" y2="30" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+                  <line x1="516" y1="6" x2="516" y2="30" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+                  <line x1="544" y1="6" x2="544" y2="30" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+                </g>
+                <polygon points="286,30 690,30 712,172 264,172" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="4" />
+                <path d="M398,172 Q488,222 578,172" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="4" />
+                <line x1="57" y1="486" x2="919" y2="486" stroke="rgba(255,255,255,0.85)" stroke-width="4" />
+                <ellipse cx="488" cy="486" rx="118" ry="76" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="4" />
+                <circle cx="488" cy="486" r="6" fill="#FFFFFF" />
+                <polygon points="256,800 720,800 742,950 234,950" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="4" />
+                <path d="M388,800 Q488,748 588,800" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="4" />
+                <rect x="398" y="950" width="180" height="22" fill="rgba(255,255,255,0.18)" stroke="#FFFFFF" stroke-width="5" rx="3" />
+
+                <!-- LA PROHIBIDA -->
+                <g id="annot-trap" opacity="0">
+                  <ellipse cx="488" cy="495" rx="126" ry="66" fill="rgba(235,31,36,0.26)" stroke="#EB1F24" stroke-width="5" stroke-dasharray="14 10" />
+                  <rect x="380" y="305" width="216" height="44" rx="10" fill="#EB1F24" />
+                  <text x="488" y="337" text-anchor="middle" fill="#FFFFFF" font-family="Bebas Neue, sans-serif" font-size="32" letter-spacing="2" data-layout-allow-overlap>2 VS 1 · TRAMPA</text>
+                </g>
+                <path id="arrow-bad-pass" opacity="0" d="M630,695 L510,535" fill="none" stroke="#EB1F24" stroke-width="10" stroke-linecap="round" stroke-dasharray="280" stroke-dashoffset="280" marker-end="url(#arrowRed)" data-layout-ignore />
+                <path id="arrow-counter" opacity="0" d="M555,505 Q595,675 515,855" fill="none" stroke="#EB1F24" stroke-width="10" stroke-linecap="round" stroke-dasharray="480" stroke-dashoffset="480" marker-end="url(#arrowRed)" data-layout-ignore />
+
+                <!-- OPCIÓN 1: LATERAL LIBRE -> 5 PASA -> 9 DEFINE -->
+                <g id="annot-o1-wing" opacity="0">
+                  <ellipse cx="822" cy="500" rx="74" ry="44" fill="rgba(255,241,1,0.24)" stroke="#FFF101" stroke-width="5" stroke-dasharray="12 8" />
+                  <rect x="708" y="300" width="186" height="42" rx="10" fill="#FFF101" />
+                  <text x="801" y="331" text-anchor="middle" fill="#07194A" font-family="Bebas Neue, sans-serif" font-size="32" letter-spacing="2" data-layout-allow-safe-zone data-layout-allow-overlap>LATERAL LIBRE</text>
+                </g>
+                <path id="arrow-o1-p1" opacity="0" d="M675,695 Q778,635 812,535" fill="none" stroke="#FFF101" stroke-width="10" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="320" marker-end="url(#arrowYellow)" filter="url(#softGlow)" data-layout-ignore />
+                <path id="arrow-o1-run5" opacity="0" d="M480,475 Q412,415 445,355" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-dasharray="260" stroke-dashoffset="260" marker-end="url(#arrowWhite)" data-layout-ignore />
+                <path id="arrow-o1-p2" opacity="0" d="M788,468 Q655,390 485,352" fill="none" stroke="#FFF101" stroke-width="10" stroke-linecap="round" stroke-dasharray="420" stroke-dashoffset="420" marker-end="url(#arrowYellow)" filter="url(#softGlow)" data-layout-ignore />
+                <path id="arrow-o1-p3" opacity="0" d="M460,335 Q482,272 528,205" fill="none" stroke="#FFF101" stroke-width="10" stroke-linecap="round" stroke-dasharray="260" stroke-dashoffset="260" marker-end="url(#arrowYellow)" filter="url(#softGlow)" data-layout-ignore />
+                <path id="arrow-o1-shot" opacity="0" d="M532,182 L495,46" fill="none" stroke="#FFF101" stroke-width="11" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="220" marker-end="url(#arrowYellow)" filter="url(#softGlow)" data-layout-ignore />
+
+                <!-- OPCIÓN 2: 5 ENTRE CENTRALES + {{GK1_NAME}} PRIMER PASADOR -->
+                <g id="annot-o2-3v2" opacity="0">
+                  <ellipse cx="488" cy="730" rx="285" ry="62" fill="rgba(255,241,1,0.18)" stroke="#FFF101" stroke-width="5" stroke-dasharray="14 10" />
+                  <rect x="378" y="528" width="220" height="44" rx="10" fill="#FFF101" />
+                  <text x="488" y="560" text-anchor="middle" fill="#07194A" font-family="Bebas Neue, sans-serif" font-size="33" letter-spacing="2" data-layout-allow-overlap>3 VS 2 EN SALIDA</text>
+                </g>
+                <path id="arrow-o2-drop" opacity="0" d="M488,522 L488,690" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-dasharray="240" stroke-dashoffset="240" marker-end="url(#arrowWhite)" data-layout-ignore />
+                <path id="arrow-o2-gk1" opacity="0" d="M488,848 L488,748" fill="none" stroke="#FFF101" stroke-width="10" stroke-linecap="round" stroke-dasharray="180" stroke-dashoffset="180" marker-end="url(#arrowYellow)" filter="url(#softGlow)" data-layout-ignore />
+                <path id="arrow-o2-switch" opacity="0" d="M465,710 Q315,610 198,480" fill="none" stroke="#FFF101" stroke-width="10" stroke-linecap="round" stroke-dasharray="460" stroke-dashoffset="460" marker-end="url(#arrowYellow)" filter="url(#softGlow)" data-layout-ignore />
+                <g id="annot-o2-free" opacity="0">
+                  <ellipse cx="182" cy="465" rx="74" ry="44" fill="rgba(255,241,1,0.22)" stroke="#FFF101" stroke-width="5" stroke-dasharray="12 8" />
+                  <rect x="86" y="315" width="192" height="42" rx="10" fill="#07194A" stroke="#FFF101" stroke-width="3" />
+                  <text x="182" y="346" text-anchor="middle" fill="#FFF101" font-family="Bebas Neue, sans-serif" font-size="31" letter-spacing="2" data-layout-allow-safe-zone data-layout-allow-overlap>OTRO LADO LIBRE</text>
+                </g>
+
+                <!-- OPCIÓN 3: SALTAR AL 9 -> DESCARGA AL 5 -> BANDA LIBRE -->
+                <g id="annot-o3-back" opacity="0">
+                  <rect x="200" y="218" width="576" height="156" rx="22" fill="rgba(255,241,1,0.16)" stroke="#FFF101" stroke-width="4" stroke-dasharray="14 10" />
+                  <rect x="356" y="302" width="264" height="42" rx="10" fill="#FFF101" />
+                  <text x="488" y="333" text-anchor="middle" fill="#07194A" font-family="Bebas Neue, sans-serif" font-size="31" letter-spacing="2" data-layout-allow-overlap>ESPACIO A SU ESPALDA</text>
+                </g>
+                <path id="arrow-o3-long" opacity="0" d="M625,710 Q610,465 510,248" fill="none" stroke="#FFF101" stroke-width="10" stroke-linecap="round" stroke-dasharray="580" stroke-dashoffset="580" marker-end="url(#arrowYellow)" filter="url(#softGlow)" data-layout-ignore />
+                <path id="arrow-o3-layoff" opacity="0" d="M488,248 L488,365" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="200" stroke-dashoffset="200" marker-end="url(#arrowWhite)" data-layout-ignore />
+                <path id="arrow-o3-wide" opacity="0" d="M512,382 Q668,360 792,292" fill="none" stroke="#FFF101" stroke-width="10" stroke-linecap="round" stroke-dasharray="380" stroke-dashoffset="380" marker-end="url(#arrowYellow)" filter="url(#softGlow)" data-layout-ignore />
+
+                <circle id="kick-wave" cx="488" cy="855" r="18" fill="none" stroke="#FFF101" stroke-width="6" opacity="0" />
+                <circle id="goal-ring" cx="495" cy="32" r="24" fill="rgba(255,241,1,0.42)" stroke="#FFF101" stroke-width="9" opacity="0" />
+
+                <!-- 7 NEUTRAL RIVAL DEFENDERS -->
+                <g id="opp-gk" transform="translate(488, 70)">
+                  <circle r="24" fill="#323846" stroke="#CBD5E1" stroke-width="4" />
+                  <text y="10" text-anchor="middle" fill="#E2E8F0" font-family="Bebas Neue, sans-serif" font-size="29">1</text>
+                </g>
+                <g id="opp-d1" transform="translate(362, 205)">
+                  <circle r="24" fill="#2A303C" stroke="#94A3B8" stroke-width="4" />
+                  <text y="10" text-anchor="middle" fill="#E2E8F0" font-family="Bebas Neue, sans-serif" font-size="29" data-layout-allow-occlusion>4</text>
+                </g>
+                <g id="opp-d2" transform="translate(614, 205)">
+                  <circle r="24" fill="#2A303C" stroke="#94A3B8" stroke-width="4" />
+                  <text y="10" text-anchor="middle" fill="#E2E8F0" font-family="Bebas Neue, sans-serif" font-size="29" data-layout-allow-occlusion>3</text>
+                </g>
+                <g id="opp-w" transform="translate(272, 468)">
+                  <circle r="24" fill="#2A303C" stroke="#94A3B8" stroke-width="4" />
+                  <text y="10" text-anchor="middle" fill="#E2E8F0" font-family="Bebas Neue, sans-serif" font-size="29" data-layout-allow-occlusion>7</text>
+                </g>
+                <g id="opp-m1" transform="translate(422, 468)">
+                  <circle r="25" fill="#2A303C" stroke="#EB1F24" stroke-width="5" />
+                  <text y="10" text-anchor="middle" fill="#FFFFFF" font-family="Bebas Neue, sans-serif" font-size="29" data-layout-allow-occlusion>8</text>
+                </g>
+                <g id="opp-m2" transform="translate(556, 484)">
+                  <circle r="25" fill="#2A303C" stroke="#EB1F24" stroke-width="5" />
+                  <text y="10" text-anchor="middle" fill="#FFFFFF" font-family="Bebas Neue, sans-serif" font-size="29" data-layout-allow-safe-zone data-layout-allow-occlusion>6</text>
+                </g>
+                <g id="opp-9" transform="translate(475, 650)">
+                  <circle r="24" fill="#2A303C" stroke="#94A3B8" stroke-width="4" />
+                  <text y="10" text-anchor="middle" fill="#E2E8F0" font-family="Bebas Neue, sans-serif" font-size="29" data-layout-allow-occlusion>9</text>
+                </g>
+
+                <!-- SOCCER BALL -->
+                <g id="ball-shadow" transform="translate(646, 744)">
+                  <ellipse rx="15" ry="7" fill="rgba(4,16,8,0.52)" />
+                </g>
+                <g id="ball" transform="translate(646, 735)">
+                  <g id="ball-spin">
+                    <circle r="16" fill="#FFFFFF" stroke="#07194A" stroke-width="4" />
+                    <polygon points="0,-7 6,-2 4,6 -4,6 -6,-2" fill="#07194A" />
+                    <line x1="0" y1="-7" x2="0" y2="-15" stroke="#07194A" stroke-width="2" />
+                    <line x1="6" y1="-2" x2="14" y2="-4" stroke="#07194A" stroke-width="2" />
+                    <line x1="-6" y1="-2" x2="-14" y2="-4" stroke="#07194A" stroke-width="2" />
+                  </g>
+                </g>
+              </svg>
+
+              <!-- 7 {{CLUB_NAME}} 3D CHARACTERS + {{REF0_NAME}} 00 -->
+              <div class="pitch-actors" data-layout-allow-overflow>
+                <div class="actor key" id="act-11">
+                  <div class="actor-shadow"></div>
+                  <div class="actor-body" id="body-11"><img src="assets/chef-feliz.png" alt="{{ST9_NAME}} 11" /></div>
+                  <div class="actor-tag" data-layout-allow-overlap data-layout-allow-safe-zone>11 · {{ST9_NAME}} (9)</div>
+                </div>
+                <div class="actor" id="act-20">
+                  <div class="actor-shadow"></div>
+                  <div class="actor-body" id="body-20"><img src="assets/jugador-alcancia-feliz.png" alt="{{WB2_NAME}} 20" /></div>
+                  <div class="actor-tag" data-layout-allow-overlap data-layout-allow-safe-zone>20 · {{WB2_NAME}}</div>
+                </div>
+                <div class="actor hero" id="act-23">
+                  <div class="actor-ring" id="act-23-ring"></div>
+                  <div class="actor-shadow"></div>
+                  <div class="actor-body" id="body-23">
+                    <img class="mood-happy" id="act-23-happy" src="assets/dm5-happy.png" alt="{{DM5_NAME}} 23 feliz" />
+                    <img class="mood-sad" id="act-23-sad" src="assets/dm5-error.png" alt="{{DM5_NAME}} 23 sufriendo" />
+                  </div>
+                  <div class="actor-tag" data-layout-allow-overlap data-layout-allow-safe-zone>23 · {{DM5_NAME}} (5)</div>
+                </div>
+                <div class="actor key" id="act-15">
+                  <div class="actor-shadow"></div>
+                  <div class="actor-body" id="body-15">
+                    <img class="mood-happy" id="act-15-happy" src="assets/jugador-banda-feliz.png" alt="{{WB1_NAME}} 15 feliz" />
+                    <img class="mood-sad" id="act-15-sad" src="assets/jugador-banda-sufriendo.png" alt="{{WB1_NAME}} 15 sufriendo" />
+                  </div>
+                  <div class="actor-tag" data-layout-allow-overlap data-layout-allow-safe-zone>15 · {{WB1_NAME}}</div>
+                </div>
+                <div class="actor" id="act-6">
+                  <div class="actor-shadow"></div>
+                  <div class="actor-body" id="body-6"><img src="assets/jugador-baston-feliz.png" alt="{{CB2_NAME}} 6" /></div>
+                  <div class="actor-tag" data-layout-allow-overlap data-layout-allow-safe-zone>6 · {{CB2_NAME}}</div>
+                </div>
+                <div class="actor" id="act-4">
+                  <div class="actor-shadow"></div>
+                  <div class="actor-body" id="body-4">
+                    <img class="mood-happy" id="act-4-happy" src="assets/dino-feliz.png" alt="{{CB1_NAME}} 4 feliz" />
+                    <img class="mood-sad" id="act-4-sad" src="assets/dino-sufriendo.png" alt="{{CB1_NAME}} 4 sufriendo" />
+                  </div>
+                  <div class="actor-tag" data-layout-allow-overlap data-layout-allow-safe-zone>4 · {{CB1_NAME}}</div>
+                </div>
+                <div class="actor key" id="act-01">
+                  <div class="actor-shadow"></div>
+                  <div class="actor-body" id="body-01">
+                    <img class="mood-happy" id="act-01-happy" src="assets/portero-01-feliz.png" alt="{{GK1_NAME}} 01 feliz" />
+                    <img class="mood-sad" id="act-01-sad" src="assets/portero-01-sufriendo.png" alt="{{GK1_NAME}} 01 sufriendo" />
+                  </div>
+                  <div class="actor-tag" data-layout-allow-overlap data-layout-allow-safe-zone>01 · {{GK1_NAME}}</div>
+                </div>
+                <div class="actor ref" id="act-00">
+                  <div class="whistle-ring" id="grano-ring-1"></div>
+                  <div class="whistle-ring" id="grano-ring-2"></div>
+                  <div class="whistle-bubble" id="grano-bubble" data-layout-allow-overlap data-layout-allow-safe-zone>PIIII! ⏪</div>
+                  <div class="actor-shadow"></div>
+                  <div class="actor-body" id="body-00"><img src="assets/ref0-whistle.png" alt="{{REF0_NAME}} 00 árbitro" /></div>
+                  <div class="actor-tag" data-layout-allow-overlap data-layout-allow-safe-zone>00 · {{REF0_NAME}}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="sparks-layer" data-layout-allow-overflow></div>
+
+          <div id="mistake-banner" class="board-banner" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-safe-zone>✕ ESO ES REGALARLA</div>
+          <div id="goal-overlay" class="board-banner" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-safe-zone>EL 5 PASA, EL 9 DEFINE!</div>
+          <div id="opt2-banner" class="board-banner" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-safe-zone>✓ SUPERIORIDAD 3 VS 2</div>
+          <div id="opt3-banner" class="board-banner" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-safe-zone>✓ {{WB1_NAME}}ÓN ROTA AL 9</div>
+
+          <div id="rewind-overlay">
+            <div class="rewind-banner" id="rewind-label" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-safe-zone>⏪ REBOBINA</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 7: REGLA DE ORO — 3 SALIDAS POSTER (32.8 - 36.65s) -->
+      <div id="scene-rule" class="clip" data-start="32.75" data-duration="3.95" data-track-index="3">
+        <div class="poster-pulse-ring" id="rule-ring"></div>
+        <div class="rule-bg-word" id="rule-bg-word" data-layout-allow-occlusion data-layout-allow-safe-zone>3 SALIDAS</div>
+        <div class="rule-hero-wrap" id="rule-hero"><img src="assets/dm5-outro.png" alt="{{DM5_NAME}} celebrando" /></div>
+        <div class="rule-card" id="rule-card" data-layout-allow-safe-zone>
+          <div class="rule-eyebrow" data-layout-allow-safe-zone>REGLA DE ORO · LEE Y ELIGE</div>
+          <div class="rule-headline" data-layout-allow-safe-zone>MARCADO NO SE TOCA, <span>SE USA DE SEÑUELO</span></div>
+          <div class="rule-list">
+            <div class="rule-pill" data-layout-allow-safe-zone><span>1</span>BANDA LIBRE</div>
+            <div class="rule-pill" data-layout-allow-safe-zone><span>2</span>5 ENTRE CENTRALES</div>
+            <div class="rule-pill" data-layout-allow-safe-zone><span>3</span>SALTAR AL 9</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 8: OUTRO CTA (36.65 - 42.2s) — BIG CRISP CREST, NO URL -->
+      <div id="scene-outro" class="clip" data-start="36.6" data-duration="5.6" data-track-index="4">
+        <div class="outro-center">
+          <div class="outro-crest" id="outro-crest"><img src="assets/logo.png" alt="{{CLUB_NAME}}" /></div>
+          <div class="outro-hero-row" id="outro-hero-row">
+            <div class="outro-avatar" id="outro-avatar"><img src="assets/dm5-outro.png" alt="{{DM5_NAME}} 23" /></div>
+            <div class="outro-title-block">
+              <div class="kicker" data-layout-allow-safe-zone>{{SERIES_NAME}} · EP. 01</div>
+              <div class="big" data-layout-allow-safe-zone>EL 5<br />MARCADO</div>
+            </div>
+          </div>
+          <div class="outro-cta-box" id="outro-cta" data-layout-allow-safe-zone>
+            <div class="outro-cta-main" data-layout-allow-safe-zone>COMPÁRTELO CON TU <span>CENTRAL</span></div>
+            <div class="outro-cta-sub" data-layout-allow-safe-zone>Qué posición quieres que expliquemos en el próximo episodio?</div>
+          </div>
+          <div class="outro-footer-tag" data-layout-allow-safe-zone>{{CLUB_NAME}} · FÚTBOL 7 · {{VENUE}}</div>
+        </div>
+      </div>
+
+      <!-- ALWAYS-ON WORD-BY-WORD CAPTIONS -->
+      <div id="captions-wrap" class="clip" data-start="0" data-duration="42.2" data-track-index="8">
+        <div id="captions-box" data-layout-allow-safe-zone></div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+
+      (function buildAtmosphere() {
+        const bokehSpecs = [
+          { x: 110, y: 260, s: 140, c: "#FFF101" },
+          { x: 840, y: 340, s: 160, c: "#6EA2FF" },
+          { x: 190, y: 1220, s: 130, c: "#4F83FF" },
+          { x: 830, y: 1420, s: 140, c: "#FFF101" },
+          { x: 460, y: 880, s: 200, c: "#2D3191" }
+        ];
+        const bLayer = document.getElementById("bokeh-layer");
+        bokehSpecs.forEach((b) => {
+          const el = document.createElement("div");
+          el.className = "bokeh-dot";
+          el.style.left = b.x + "px"; el.style.top = b.y + "px";
+          el.style.width = b.s + "px"; el.style.height = b.s + "px";
+          el.style.background = b.c;
+          bLayer.appendChild(el);
+        });
+
+        const sLayer = document.getElementById("snow-layer");
+        const flakes = [];
+        for (let i = 0; i < 34; i++) {
+          const el = document.createElement("div");
+          el.className = "snowflake";
+          const size = 4 + ((i * 7) % 7);
+          el.style.width = size + "px"; el.style.height = size + "px";
+          el.style.opacity = (0.38 + ((i * 11) % 55) / 100).toFixed(2);
+          sLayer.appendChild(el);
+          flakes.push({ el, x: 24 + ((i * 97) % 1030), y0: (i * 139) % 1920, speed: 55 + ((i * 31) % 90), drift: 16 + ((i * 13) % 28) });
+        }
+        window.__flakes = flakes;
+
+        const spLayer = document.getElementById("sparks-layer");
+        const colors = ["#FFF101", "#FFFFFF", "#EB1F24", "#4F83FF"];
+        const sparks = [];
+        for (let i = 0; i < 28; i++) {
+          const el = document.createElement("div");
+          el.className = "spark";
+          el.style.background = colors[i % colors.length];
+          spLayer.appendChild(el);
+          const angle = (i / 28) * Math.PI * 2;
+          const dist = 120 + (i % 4) * 65;
+          sparks.push({ el, vx: Math.cos(angle) * dist, vy: Math.sin(angle) * dist - 60, rot: (i % 2 === 0 ? 1 : -1) * (180 + (i % 4) * 80) });
+        }
+        window.__sparks = sparks;
+      })();
+
+      // Canonical captions synced to Ep 1 v5 Whisper timestamps (0.00 - 40.48s) — NO opening  / !
+      const PHRASES = [
+        [
+          { w: "Si", s: 0.0, e: 0.14 }, { w: "tu", s: 0.14, e: 0.24 }, { w: "5", s: 0.24, e: 0.4 },
+          { w: "está", s: 0.4, e: 0.56 }, { w: "marcado", s: 0.56, e: 0.9 }, { w: "y", s: 0.9, e: 1.0 },
+          { w: "se", s: 1.0, e: 1.04 }, { w: "la", s: 1.04, e: 1.12 }, { w: "pasas", s: 1.12, e: 1.34 },
+          { w: "igual,", s: 1.34, e: 1.6 }
+        ],
+        [
+          { w: "el", s: 1.82, e: 1.94 }, { w: "gol", s: 1.94, e: 2.04 }, { w: "en", s: 2.04, e: 2.14 },
+          { w: "contra", s: 2.14, e: 2.32 }, { w: "ya", s: 2.32, e: 2.48 }, { w: "viene.", s: 2.48, e: 2.78 }
+        ],
+        [
+          { w: "Hay", s: 2.94, e: 3.08 }, { w: "3", s: 3.08, e: 3.24 }, { w: "formas", s: 3.24, e: 3.44 },
+          { w: "de", s: 3.44, e: 3.58 }, { w: "salir", s: 3.58, e: 3.8 }, { w: "y", s: 3.8, e: 4.12 },
+          { w: "una", s: 4.12, e: 4.24 }, { w: "prohibida.", s: 4.24, e: 4.68 }
+        ],
+        [
+          { w: "La", s: 4.88, e: 4.96 }, { w: "prohibida:", s: 4.96, e: 5.42 }, { w: "forzar", s: 5.6, e: 5.84 },
+          { w: "el", s: 5.84, e: 5.94 }, { w: "pase", s: 5.94, e: 6.08 }, { w: "al", s: 6.08, e: 6.22 },
+          { w: "5", s: 6.22, e: 6.4 }, { w: "encerrado", s: 6.4, e: 6.76 }, { w: "por", s: 6.76, e: 6.92 },
+          { w: "2.", s: 6.92, e: 7.2 }
+        ],
+        [
+          { w: "Se", s: 7.4, e: 7.56 }, { w: "la", s: 7.56, e: 7.66 }, { w: "roban", s: 7.66, e: 7.92 },
+          { w: "y", s: 7.92, e: 8.0 }, { w: "nos", s: 8.0, e: 8.1 }, { w: "agarran", s: 8.1, e: 8.38 },
+          { w: "mal", s: 8.38, e: 8.52 }, { w: "parados.", s: 8.52, e: 8.92 }
+        ],
+        [
+          { w: "Pita", s: 9.12, e: 9.32 }, { w: "{{REF0_NAME}},", s: 9.32, e: 9.68 }, { w: "rebobina!", s: 9.92, e: 10.34 }
+        ],
+        [
+          { w: "Mismo", s: 10.56, e: 10.78 }, { w: "balón,", s: 10.78, e: 11.14 }, { w: "3", s: 11.38, e: 11.52 },
+          { w: "lecturas", s: 11.52, e: 11.82 }, { w: "según", s: 11.82, e: 12.02 }, { w: "la", s: 12.02, e: 12.16 },
+          { w: "presión", s: 12.16, e: 12.4 }, { w: "rival.", s: 12.4, e: 12.7 }
+        ],
+        [
+          { w: "Opción", s: 12.98, e: 13.2 }, { w: "1:", s: 13.2, e: 13.44 }, { w: "si", s: 13.66, e: 13.78 },
+          { w: "cierran", s: 13.78, e: 14.06 }, { w: "el", s: 14.06, e: 14.18 }, { w: "centro,", s: 14.18, e: 14.52 }
+        ],
+        [
+          { w: "{{CB1_NAME}}", s: 14.8, e: 14.96 }, { w: "abre", s: 14.96, e: 15.08 }, { w: "con", s: 15.08, e: 15.24 },
+          { w: "El", s: 15.24, e: 15.32 }, { w: "Capi", s: 15.32, e: 15.54 }, { w: "por", s: 15.54, e: 15.64 },
+          { w: "la", s: 15.64, e: 15.72 }, { w: "banda", s: 15.72, e: 15.88 }, { w: "libre.", s: 15.88, e: 16.18 }
+        ],
+        [
+          { w: "Los", s: 16.42, e: 16.5 }, { w: "rivales", s: 16.5, e: 16.82 }, { w: "salen,", s: 16.82, e: 17.14 },
+          { w: "el", s: 17.32, e: 17.42 }, { w: "5", s: 17.42, e: 17.62 }, { w: "se", s: 17.62, e: 17.74 },
+          { w: "mueve", s: 17.74, e: 17.9 }, { w: "a", s: 17.9, e: 18.0 }, { w: "la", s: 18.0, e: 18.04 },
+          { w: "espalda,", s: 18.04, e: 18.4 }
+        ],
+        [
+          { w: "recibe", s: 18.64, e: 18.9 }, { w: "solo", s: 18.9, e: 19.08 }, { w: "y", s: 19.08, e: 19.18 },
+          { w: "filtra", s: 19.18, e: 19.4 }, { w: "a", s: 19.4, e: 19.5 }, { w: "{{ST9_NAME}}.", s: 19.5, e: 19.9 }
+        ],
+        [
+          { w: "El", s: 20.06, e: 20.18 }, { w: "5", s: 20.18, e: 20.38 }, { w: "pasa,", s: 20.38, e: 20.7 },
+          { w: "el", s: 20.94, e: 21.0 }, { w: "9", s: 21.0, e: 21.14 }, { w: "define!", s: 21.14, e: 21.5 }
+        ],
+        [
+          { w: "Opción", s: 21.72, e: 21.98 }, { w: "2:", s: 21.98, e: 22.26 }, { w: "si", s: 22.48, e: 22.6 },
+          { w: "presionan", s: 22.6, e: 22.94 }, { w: "a", s: 22.94, e: 23.04 }, { w: "los", s: 23.04, e: 23.1 },
+          { w: "centrales,", s: 23.1, e: 23.66 }
+        ],
+        [
+          { w: "el", s: 23.86, e: 23.94 }, { w: "5", s: 23.94, e: 24.14 }, { w: "baja", s: 24.14, e: 24.28 },
+          { w: "entre", s: 24.28, e: 24.5 }, { w: "ellos,", s: 24.5, e: 24.76 }, { w: "{{GK1_NAME}}", s: 25.02, e: 25.12 },
+          { w: "juega", s: 25.12, e: 25.28 }, { w: "limpio,", s: 25.28, e: 25.68 }
+        ],
+        [
+          { w: "somos", s: 25.84, e: 26.0 }, { w: "3", s: 26.0, e: 26.18 }, { w: "contra", s: 26.18, e: 26.42 },
+          { w: "2,", s: 26.42, e: 26.78 }, { w: "gira", s: 27.0, e: 27.16 }, { w: "y", s: 27.16, e: 27.24 },
+          { w: "cambia", s: 27.24, e: 27.42 }, { w: "de", s: 27.42, e: 27.5 }, { w: "lado.", s: 27.5, e: 27.68 }
+        ],
+        [
+          { w: "Opción", s: 27.7, e: 28.16 }, { w: "3:", s: 28.16, e: 28.46 }, { w: "si", s: 28.68, e: 28.86 },
+          { w: "suben", s: 28.86, e: 29.08 }, { w: "todos,", s: 29.08, e: 29.34 }
+        ],
+        [
+          { w: "pase", s: 29.62, e: 29.76 }, { w: "largo", s: 29.76, e: 29.94 }, { w: "al", s: 29.94, e: 30.04 },
+          { w: "9", s: 30.04, e: 30.14 }, { w: "que", s: 30.14, e: 30.3 }, { w: "fija.", s: 30.3, e: 30.6 }
+        ],
+        [
+          { w: "Descarga", s: 30.78, e: 31.12 }, { w: "de", s: 31.12, e: 31.18 }, { w: "primera", s: 31.18, e: 31.38 },
+          { w: "al", s: 31.38, e: 31.5 }, { w: "5", s: 31.5, e: 31.68 }, { w: "de", s: 31.68, e: 31.82 },
+          { w: "frente", s: 31.82, e: 32.0 }, { w: "y", s: 32.0, e: 32.16 }, { w: "a", s: 32.16, e: 32.2 },
+          { w: "la", s: 32.2, e: 32.26 }, { w: "banda", s: 32.26, e: 32.4 }, { w: "libre.", s: 32.4, e: 32.72 }
+        ],
+        [
+          { w: "Regla", s: 32.92, e: 33.16 }, { w: "de equipo:", s: 33.16, e: 33.6 }, { w: "el", s: 33.78, e: 33.9 },
+          { w: "5", s: 33.9, e: 34.08 }, { w: "marcado", s: 34.08, e: 34.4 }, { w: "no", s: 34.4, e: 34.48 },
+          { w: "se", s: 34.48, e: 34.6 }, { w: "toca,", s: 34.6, e: 34.84 }
+        ],
+        [
+          { w: "se", s: 35.04, e: 35.2 }, { w: "usa", s: 35.2, e: 35.34 }, { w: "de", s: 35.34, e: 35.46 },
+          { w: "señuelo.", s: 35.46, e: 35.98 }, { w: "Lee", s: 36.0, e: 36.22 }, { w: "y", s: 36.22, e: 36.3 },
+          { w: "elige.", s: 36.3, e: 36.58 }
+        ],
+        [
+          { w: "Compártelo", s: 36.72, e: 37.16 }, { w: "con", s: 37.16, e: 37.3 }, { w: "tu", s: 37.3, e: 37.4 },
+          { w: "central", s: 37.4, e: 37.62 }, { w: "que", s: 37.62, e: 37.8 }, { w: "siempre", s: 37.8, e: 38.02 },
+          { w: "se", s: 38.02, e: 38.16 }, { w: "la", s: 38.16, e: 38.22 }, { w: "pasa", s: 38.22, e: 38.36 },
+          { w: "al", s: 38.36, e: 38.48 }, { w: "5", s: 38.48, e: 38.62 }, { w: "marcado.", s: 38.62, e: 39.06 }
+        ],
+        [
+          { w: "Qué", s: 39.18, e: 39.28 }, { w: "posición", s: 39.28, e: 39.56 }, { w: "quieres", s: 39.56, e: 39.82 },
+          { w: "que", s: 39.82, e: 39.98 }, { w: "expliquemos?", s: 39.98, e: 40.48 }
+        ]
+      ];
+
+      const beamL = document.getElementById("beam-left");
+      const beamR = document.getElementById("beam-right");
+      const ballSpin = document.getElementById("ball-spin");
+      const sbScore = document.getElementById("sb-score");
+      const rewindLabel = document.getElementById("rewind-label");
+      const capBox = document.getElementById("captions-box");
+
+      const actorBodies = [
+        { id: "11", el: document.getElementById("body-11"), phase: 0.2 },
+        { id: "20", el: document.getElementById("body-20"), phase: 1.1 },
+        { id: "23", el: document.getElementById("body-23"), phase: 2.0 },
+        { id: "15", el: document.getElementById("body-15"), phase: 2.9 },
+        { id: "6",  el: document.getElementById("body-6"),  phase: 3.7 },
+        { id: "4",  el: document.getElementById("body-4"),  phase: 4.5 },
+        { id: "01", el: document.getElementById("body-01"), phase: 5.2 },
+        { id: "00", el: document.getElementById("body-00"), phase: 0.8 }
+      ];
+
+      let lastKey = "";
+      let lastScoreText = "";
+      let lastRewindText = "";
+
+      function syncDeterministicFrame(t) {
+        const flakes = window.__flakes || [];
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          const y = 12 + ((f.y0 + t * f.speed) % 1890);
+          const x = Math.max(12, Math.min(1060, f.x + Math.sin(t * 1.45 + i) * f.drift));
+          f.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        }
+        beamL.style.transform = `rotate(${(-14 + Math.sin(t * 0.55) * 6).toFixed(2)}deg)`;
+        beamR.style.transform = `rotate(${(14 - Math.sin(t * 0.55 + 1.2) * 6).toFixed(2)}deg)`;
+
+        const rwText = t < 18.0 ? "⏪ REBOBINA" : t < 25.0 ? "⏪ OPCIÓN 2" : "⏪ OPCIÓN 3";
+        if (rwText !== lastRewindText) { rewindLabel.textContent = rwText; lastRewindText = rwText; }
+
+        const isGoalScore = t >= 20.95 && t < 21.75;
+        const scoreStr = "FÚTBOL 7";
+        if (scoreStr !== lastScoreText) {
+          sbScore.textContent = "FÚTBOL 7";
+          sbScore.style.background = isGoalScore ? "#FFF101" : "#143694";
+          sbScore.style.color = isGoalScore ? "#07194A" : "#FFFFFF";
+          lastScoreText = scoreStr;
+        }
+
+        const isPanic = t >= 7.0 && t <= 8.95;
+        const isRewind = (t >= 9.6 && t <= 10.9) || (t >= 21.62 && t <= 22.15) || (t >= 27.72 && t <= 28.25);
+        const isGoal = t >= 20.95 && t <= 21.65;
+
+        for (let i = 0; i < actorBodies.length; i++) {
+          const a = actorBodies[i];
+          let dy = 0, rot = 0, sx = 1, sy = 1;
+          if (isGoal && a.id !== "00") {
+            const hop = Math.abs(Math.sin((t - 20.95) * 13 + a.phase));
+            dy = -hop * 26; rot = Math.sin((t - 20.95) * 14 + a.phase) * 9;
+            sy = 1 + hop * 0.08; sx = 1 - hop * 0.05;
+          } else if (isPanic && (a.id === "23" || a.id === "4" || a.id === "15" || a.id === "01")) {
+            rot = Math.sin(t * 36 + a.phase) * 7.5; dy = -Math.abs(Math.sin(t * 20 + a.phase)) * 6;
+          } else if (isRewind) {
+            rot = Math.sin(t * 30 + a.phase) * 9; dy = -Math.abs(Math.sin(t * 24 + a.phase)) * 8;
+          } else {
+            const bob = Math.abs(Math.sin(t * 5.0 + a.phase));
+            dy = -bob * 6; rot = Math.sin(t * 2.5 + a.phase) * 3.2; sy = 1 + bob * 0.024;
+          }
+          a.el.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+        }
+
+        ballSpin.setAttribute("transform", `rotate(${((t * 420) % 360).toFixed(1)})`);
+
+        const sparks = window.__sparks || [];
+        for (let i = 0; i < sparks.length; i++) {
+          const sp = sparks[i];
+          if (t >= 20.95 && t <= 21.7) {
+            const p = (t - 20.95) / 0.75;
+            const ease = 1 - Math.pow(1 - Math.min(1, p), 2.2);
+            const sx = 495 + sp.vx * ease;
+            const sy = 175 + sp.vy * ease + 120 * p * p;
+            const op = p < 0.7 ? 1 : Math.max(0, 1 - (p - 0.7) / 0.3);
+            sp.el.style.opacity = op.toFixed(2);
+            sp.el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) rotate(${(sp.rot * p).toFixed(1)}deg)`;
+          } else {
+            sp.el.style.opacity = "0";
+          }
+        }
+
+        let activePhrase = null;
+        for (let p = 0; p < PHRASES.length; p++) {
+          const ph = PHRASES[p];
+          if (t >= ph[0].s && t <= ph[ph.length - 1].e) { activePhrase = ph; break; }
+        }
+        if (!activePhrase) {
+          if (lastKey !== "none") { capBox.style.opacity = "0"; lastKey = "none"; }
+          return;
+        }
+        let activeIdx = -1;
+        for (let i = 0; i < activePhrase.length; i++) {
+          if (t >= activePhrase[i].s && t <= activePhrase[i].e) { activeIdx = i; break; }
+        }
+        if (activeIdx === -1) activeIdx = activePhrase.length - 1;
+        const key = activePhrase[0].s + ":" + activeIdx;
+        if (key === lastKey) return;
+        lastKey = key;
+        capBox.style.opacity = "1";
+        capBox.innerHTML = activePhrase
+          .map((item, idx) => {
+            const cls = idx === activeIdx ? "cap-word active" : idx < activeIdx ? "cap-word spoken" : "cap-word";
+            return `<span class="${cls}">${item.w}</span>`;
+          })
+          .join("");
+      }
+
+      // 3. Master Seekable GSAP Timeline (0 -> 42.2s)
+      const tl = gsap.timeline({
+        paused: true,
+        onUpdate: () => syncDeterministicFrame(tl.time())
+      });
+
+      tl.set("#root", { opacity: 1 }, 0);
+      tl.set("#hud-crest", { opacity: 1 }, 0);
+      tl.set("#mistake-banner", { opacity: 0, scale: 0.65 }, 0);
+      tl.set("#goal-overlay", { opacity: 0, scale: 0.6 }, 0);
+      tl.set("#opt2-banner", { opacity: 0, scale: 0.65 }, 0);
+      tl.set("#opt3-banner", { opacity: 0, scale: 0.65 }, 0);
+      tl.set("#pitch-camera", { scale: 1, x: 0, y: 0 }, 0);
+
+      tl.set("#act-11", { x: 440, y: 102 }, 0);
+      tl.set("#act-20", { x: 134, y: 365 }, 0);
+      tl.set("#act-23", { x: 429, y: 362 }, 0);
+      tl.set("#act-15", { x: 777, y: 382 }, 0);
+      tl.set("#act-6",  { x: 247, y: 612 }, 0);
+      tl.set("#act-4",  { x: 602, y: 605 }, 0);
+      tl.set("#act-01", { x: 440, y: 780 }, 0);
+      tl.set("#act-00", { x: -40, y: 462, opacity: 0 }, 0);
+
+      tl.to("#root", { opacity: 1, duration: 42.2 }, 0);
+
+      // ===== ACT 1: HOOK POSTER (0.0 - 4.75s) =====
+      tl.fromTo("#hook-ring", { scale: 0.6, opacity: 0 }, { scale: 1.08, opacity: 1, duration: 1.4, repeat: 2, yoyo: true, ease: "sine.inOut" }, 0);
+      tl.fromTo("#hook-line-1", { y: -60, scale: 1.25, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 0);
+      tl.fromTo("#hook-line-2", { y: 60, scale: 1.25, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.6)" }, 0.14);
+      tl.fromTo("#hook-hero", { y: 110, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.4)" }, 0.08);
+      tl.to("#hook-hero", { x: -10, duration: 0.07, repeat: 5, yoyo: true, ease: "sine.inOut" }, 0.6);
+      tl.fromTo("#hook-tag", { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.5)" }, 0.34);
+      tl.fromTo("#hook-badge-3", { scale: 1.8, opacity: 0, rotation: 14 }, { scale: 1, opacity: 1, rotation: 5, duration: 0.3, ease: "back.out(1.7)" }, 2.95);
+      tl.to("#hook-hero", { scale: 1.05, y: -10, duration: 1.8, ease: "sine.inOut" }, 2.8);
+      tl.to("#scene-hook", { opacity: 0, duration: 0.22, ease: "power2.in" }, 4.55);
+
+      // Hide HUD crest cleanly during pitch board scenes!
+      tl.to("#hud-crest", { opacity: 0, duration: 0.2 }, 4.65);
+
+      // ===== ACT 2: LA PROHIBIDA (4.75 - 8.95s) =====
+      tl.fromTo("#scene-board", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power2.out" }, 4.75);
+      tl.to("#act-23-ring", { scale: 1.15, opacity: 0.45, duration: 0.5, repeat: 40, yoyo: true, ease: "sine.inOut" }, 4.85);
+
+      tl.to("#pitch-camera", { scale: 1.16, x: 0, y: -15, duration: 0.75, ease: "power2.inOut" }, 5.0);
+      tl.to("#annot-trap", { opacity: 1, duration: 0.28 }, 5.4);
+      tl.fromTo("#kick-wave", { attr: { cx: 646, cy: 735, r: 14 }, opacity: 0.9 }, { attr: { r: 58 }, opacity: 0, duration: 0.4, immediateRender: false }, 5.95);
+      tl.to("#arrow-bad-pass", { opacity: 1, strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, 5.95);
+      tl.to("#ball", { attr: { transform: "translate(510, 526)" }, duration: 0.65, ease: "power2.inOut" }, 6.05);
+      tl.to("#ball-shadow", { attr: { transform: "translate(510, 535)" }, duration: 0.65, ease: "power2.inOut" }, 6.05);
+
+      tl.to("#act-23-happy", { opacity: 0, duration: 0.14 }, 7.0);
+      tl.to("#act-23-sad",   { opacity: 1, duration: 0.14 }, 7.0);
+      tl.to("#act-4-happy",  { opacity: 0, duration: 0.14 }, 7.2);
+      tl.to("#act-4-sad",    { opacity: 1, duration: 0.14 }, 7.2);
+      tl.to("#act-15-happy", { opacity: 0, duration: 0.14 }, 7.3);
+      tl.to("#act-15-sad",   { opacity: 1, duration: 0.14 }, 7.3);
+      tl.to("#act-01-happy", { opacity: 0, duration: 0.14 }, 7.6);
+      tl.to("#act-01-sad",   { opacity: 1, duration: 0.14 }, 7.6);
+
+      tl.to("#pitch-camera", { scale: 1.14, x: -18, y: -115, duration: 0.9, ease: "power2.inOut" }, 7.1);
+      tl.to("#opp-m2", { attr: { transform: "translate(548, 522)" }, duration: 0.22, ease: "power2.out" }, 7.05);
+      tl.to("#arrow-counter", { opacity: 1, strokeDashoffset: 0, duration: 0.75, ease: "power2.in" }, 7.2);
+      tl.to("#opp-m2", { attr: { transform: "translate(558, 765)" }, duration: 1.0, ease: "power2.in" }, 7.25);
+      tl.to("#ball", { attr: { transform: "translate(518, 862)" }, duration: 1.05, ease: "power2.in" }, 7.25);
+      tl.to("#ball-shadow", { attr: { transform: "translate(518, 871)" }, duration: 1.05, ease: "power2.in" }, 7.25);
+      tl.to("#act-4", { x: 565, y: 675, duration: 0.9, ease: "power1.inOut" }, 7.35);
+      tl.to("#act-01", { x: 472, y: 785, duration: 0.4, ease: "power2.out" }, 7.8);
+      tl.to("#pitch-camera", { x: -28, duration: 0.06, repeat: 4, yoyo: true, ease: "sine.inOut" }, 8.05);
+      tl.fromTo("#mistake-banner", { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(1.6)" }, 8.1);
+
+      // ===== ACT 3: PITA {{REF0_NAME}}, REBOBINA (8.95 - 12.85s) =====
+      tl.to("#mistake-banner", { opacity: 0, duration: 0.16 }, 8.95);
+      tl.to("#annot-trap", { opacity: 0, duration: 0.16 }, 8.95);
+      tl.to("#pitch-camera", { scale: 1.0, x: 0, y: 0, duration: 0.45, ease: "power2.out" }, 9.0);
+      tl.to("#act-00", { x: 56, opacity: 1, scale: 1.28, duration: 0.24, ease: "back.out(1.7)" }, 9.08);
+      tl.to("#grano-bubble", { opacity: 1, duration: 0.14 }, 9.12);
+      tl.fromTo("#grano-ring-1", { scale: 0.6, opacity: 0.95 }, { scale: 2.2, opacity: 0, duration: 0.55, ease: "power2.out" }, 9.15);
+      tl.fromTo("#grano-ring-2", { scale: 0.6, opacity: 0.95 }, { scale: 2.5, opacity: 0, duration: 0.6, ease: "power2.out" }, 9.3);
+      tl.to("#rewind-overlay", { opacity: 1, duration: 0.16 }, 9.65);
+
+      tl.to("#arrow-bad-pass", { opacity: 0, strokeDashoffset: 280, duration: 0.26 }, 9.7);
+      tl.to("#arrow-counter", { opacity: 0, strokeDashoffset: 480, duration: 0.26 }, 9.7);
+      tl.to("#ball", { attr: { transform: "translate(646, 735)" }, duration: 0.85, ease: "power3.inOut" }, 9.75);
+      tl.to("#ball-shadow", { attr: { transform: "translate(646, 744)" }, duration: 0.85, ease: "power3.inOut" }, 9.75);
+      tl.to("#opp-m2", { attr: { transform: "translate(556, 484)" }, duration: 0.85, ease: "power3.inOut" }, 9.75);
+      tl.to("#act-4", { x: 602, y: 605, duration: 0.85, ease: "power3.inOut" }, 9.75);
+      tl.to("#act-01", { x: 440, y: 780, duration: 0.85, ease: "power3.inOut" }, 9.75);
+
+      tl.to("#act-23-sad",   { opacity: 0, duration: 0.16 }, 10.35);
+      tl.to("#act-23-happy", { opacity: 1, duration: 0.16 }, 10.35);
+      tl.to("#act-4-sad",    { opacity: 0, duration: 0.16 }, 10.35);
+      tl.to("#act-4-happy",  { opacity: 1, duration: 0.16 }, 10.35);
+      tl.to("#act-15-sad",   { opacity: 0, duration: 0.16 }, 10.35);
+      tl.to("#act-15-happy", { opacity: 1, duration: 0.16 }, 10.35);
+      tl.to("#act-01-sad",   { opacity: 0, duration: 0.16 }, 10.35);
+      tl.to("#act-01-happy", { opacity: 1, duration: 0.16 }, 10.35);
+
+      tl.to("#grano-bubble", { opacity: 0, duration: 0.16 }, 10.8);
+      tl.to("#act-00", { x: -40, opacity: 0, scale: 1, duration: 0.24, ease: "power2.in" }, 10.82);
+      tl.to("#rewind-overlay", { opacity: 0, duration: 0.18 }, 10.9);
+
+      // ===== ACT 4: OPCIÓN 1/3 — LATERAL LIBRE -> EL 5 PASA, EL 9 DEFINE! (12.85 - 21.62s) =====
+      tl.to("#phase-bad", { opacity: 0, duration: 0.16 }, 12.85);
+      tl.to("#phase-opt1", { opacity: 1, duration: 0.2 }, 12.95);
+
+      tl.to("#annot-o1-wing", { opacity: 1, duration: 0.28 }, 13.8);
+      tl.to("#pitch-camera", { scale: 1.1, x: -65, y: -10, duration: 0.75, ease: "power2.inOut" }, 14.75);
+      tl.fromTo("#kick-wave", { attr: { cx: 646, cy: 735, r: 14 }, opacity: 0.9 }, { attr: { r: 60 }, opacity: 0, duration: 0.4, immediateRender: false }, 14.85);
+      tl.to("#arrow-o1-p1", { opacity: 1, strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, 14.85);
+      tl.to("#ball", { attr: { transform: "translate(812, 505)" }, duration: 0.68, ease: "power2.out" }, 14.92);
+      tl.to("#ball-shadow", { attr: { transform: "translate(812, 514)" }, duration: 0.68, ease: "power2.out" }, 14.92);
+      tl.to("#act-15", { x: 765, y: 360, duration: 0.65, ease: "power1.out" }, 15.1);
+
+      tl.to("#annot-o1-wing", { opacity: 0, duration: 0.2 }, 16.35);
+      tl.to("#opp-m2", { attr: { transform: "translate(715, 488)" }, duration: 0.75, ease: "power2.out" }, 16.4);
+      tl.to("#opp-m1", { attr: { transform: "translate(612, 438)" }, duration: 0.75, ease: "power2.out" }, 16.45);
+      tl.to("#pitch-camera", { scale: 1.16, x: 5, y: 85, duration: 0.9, ease: "power2.inOut" }, 17.2);
+      tl.to("#arrow-o1-run5", { opacity: 1, strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, 17.3);
+      tl.to("#act-23", { x: 398, y: 222, duration: 0.9, ease: "power2.inOut" }, 17.35);
+      tl.to("#act-11", { x: 486, y: 82, duration: 0.85, ease: "power2.out" }, 17.9);
+
+      tl.to("#arrow-o1-p1", { opacity: 0.2, duration: 0.18 }, 18.45);
+      tl.to("#arrow-o1-p2", { opacity: 1, strokeDashoffset: 0, duration: 0.48, ease: "power2.out" }, 18.55);
+      tl.to("#ball", { attr: { transform: "translate(458, 340)" }, duration: 0.52, ease: "power2.out" }, 18.6);
+      tl.to("#ball-shadow", { attr: { transform: "translate(458, 349)" }, duration: 0.52, ease: "power2.out" }, 18.6);
+
+      // El 5 filters pass to {{ST9_NAME}} #9!
+      tl.fromTo("#kick-wave", { attr: { cx: 458, cy: 340, r: 14 }, opacity: 0.9 }, { attr: { r: 60 }, opacity: 0, duration: 0.4, immediateRender: false }, 19.35);
+      tl.to("#arrow-o1-p3", { opacity: 1, strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 19.35);
+      tl.to("#ball", { attr: { transform: "translate(534, 195)" }, duration: 0.55, ease: "power2.out" }, 19.4);
+      tl.to("#ball-shadow", { attr: { transform: "translate(534, 204)" }, duration: 0.55, ease: "power2.out" }, 19.4);
+
+      // {{ST9_NAME}} #9 finishes!
+      tl.fromTo("#kick-wave", { attr: { cx: 534, cy: 195, r: 16 }, opacity: 1 }, { attr: { r: 70 }, opacity: 0, duration: 0.4, immediateRender: false }, 20.85);
+      tl.to("#arrow-o1-shot", { opacity: 1, strokeDashoffset: 0, duration: 0.32, ease: "power2.in" }, 20.85);
+      tl.to("#ball", { attr: { transform: "translate(495, 22)" }, duration: 0.34, ease: "power3.in" }, 20.88);
+      tl.to("#ball-shadow", { attr: { transform: "translate(495, 30)" }, duration: 0.34, ease: "power3.in" }, 20.88);
+      tl.to("#top-goal", { y: -6, duration: 0.07, repeat: 3, yoyo: true, ease: "power2.out" }, 21.15);
+      tl.to("#goal-ring", { opacity: 1, attr: { r: 80 }, duration: 0.4, ease: "power2.out" }, 21.12);
+      tl.fromTo("#goal-overlay", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 20.88);
+
+      // ===== SHORT REWIND 1 -> 2 (21.60 - 22.15s) =====
+      tl.to("#goal-overlay", { opacity: 0, duration: 0.12 }, 21.58);
+      tl.to("#goal-ring", { opacity: 0, attr: { r: 24 }, duration: 0.12 }, 21.58);
+      tl.to("#arrow-o1-p1", { opacity: 0, strokeDashoffset: 320, duration: 0.14 }, 21.58);
+      tl.to("#arrow-o1-run5", { opacity: 0, strokeDashoffset: 260, duration: 0.14 }, 21.58);
+      tl.to("#arrow-o1-p2", { opacity: 0, strokeDashoffset: 420, duration: 0.14 }, 21.58);
+      tl.to("#arrow-o1-p3", { opacity: 0, strokeDashoffset: 260, duration: 0.14 }, 21.58);
+      tl.to("#arrow-o1-shot", { opacity: 0, strokeDashoffset: 220, duration: 0.14 }, 21.58);
+      tl.to("#rewind-overlay", { opacity: 1, duration: 0.12 }, 21.6);
+      tl.to("#pitch-camera", { scale: 1.0, x: 0, y: 0, duration: 0.4, ease: "power2.out" }, 21.62);
+
+      tl.to("#act-11", { x: 440, y: 102, duration: 0.4, ease: "power2.inOut" }, 21.64);
+      tl.to("#act-23", { x: 429, y: 362, duration: 0.4, ease: "power2.inOut" }, 21.64);
+      tl.to("#act-15", { x: 777, y: 382, duration: 0.4, ease: "power2.inOut" }, 21.64);
+      tl.to("#act-6",  { x: 247, y: 612, duration: 0.4, ease: "power2.inOut" }, 21.64);
+      tl.to("#act-4",  { x: 602, y: 605, duration: 0.4, ease: "power2.inOut" }, 21.64);
+      tl.to("#ball",   { attr: { transform: "translate(488, 860)" }, duration: 0.4, ease: "power2.inOut" }, 21.64);
+      tl.to("#ball-shadow", { attr: { transform: "translate(488, 869)" }, duration: 0.4, ease: "power2.inOut" }, 21.64);
+      tl.to("#opp-m1", { attr: { transform: "translate(325, 625)" }, duration: 0.4, ease: "power2.inOut" }, 21.64);
+      tl.to("#opp-9",  { attr: { transform: "translate(645, 625)" }, duration: 0.4, ease: "power2.inOut" }, 21.64);
+      tl.to("#opp-m2", { attr: { transform: "translate(530, 480)" }, duration: 0.4, ease: "power2.inOut" }, 21.64);
+      tl.to("#rewind-overlay", { opacity: 0, duration: 0.14 }, 22.05);
+
+      // ===== ACT 5: OPCIÓN 2/3 — 5 ENTRE CENTRALES + {{GK1_NAME}} (22.10 - 27.70s) =====
+      tl.to("#phase-opt1", { opacity: 0, duration: 0.14 }, 21.85);
+      tl.to("#phase-opt2", { opacity: 1, duration: 0.18 }, 21.95);
+
+      tl.to("#pitch-camera", { scale: 1.12, x: 0, y: -110, duration: 0.8, ease: "power2.inOut" }, 22.8);
+      tl.to("#act-6", { x: 175, y: 618, duration: 0.75, ease: "power2.out" }, 23.85);
+      tl.to("#act-4", { x: 685, y: 618, duration: 0.75, ease: "power2.out" }, 23.85);
+      tl.to("#arrow-o2-drop", { opacity: 1, strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 23.85);
+      tl.to("#act-23", { x: 429, y: 590, duration: 0.9, ease: "power2.inOut" }, 23.9);
+
+      tl.to("#annot-o2-3v2", { opacity: 1, duration: 0.28 }, 25.4);
+      tl.fromTo("#kick-wave", { attr: { cx: 488, cy: 860, r: 14 }, opacity: 0.9 }, { attr: { r: 60 }, opacity: 0, duration: 0.4, immediateRender: false }, 25.05);
+      tl.to("#arrow-o2-gk1", { opacity: 1, strokeDashoffset: 0, duration: 0.48, ease: "power2.out" }, 25.05);
+      tl.to("#ball", { attr: { transform: "translate(488, 725)" }, duration: 0.55, ease: "power2.out" }, 25.12);
+      tl.to("#ball-shadow", { attr: { transform: "translate(488, 734)" }, duration: 0.55, ease: "power2.out" }, 25.12);
+
+      tl.to("#pitch-camera", { scale: 1.08, x: 55, y: -35, duration: 0.75, ease: "power2.inOut" }, 26.5);
+      tl.to("#annot-o2-free", { opacity: 1, duration: 0.25 }, 26.6);
+      tl.fromTo("#kick-wave", { attr: { cx: 488, cy: 725, r: 14 }, opacity: 0.9 }, { attr: { r: 60 }, opacity: 0, duration: 0.4, immediateRender: false }, 26.85);
+      tl.to("#arrow-o2-switch", { opacity: 1, strokeDashoffset: 0, duration: 0.52, ease: "power2.out" }, 26.85);
+      tl.to("#ball", { attr: { transform: "translate(182, 470)" }, duration: 0.62, ease: "power2.out" }, 26.92);
+      tl.to("#ball-shadow", { attr: { transform: "translate(182, 479)" }, duration: 0.62, ease: "power2.out" }, 26.92);
+      tl.fromTo("#opt2-banner", { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 26.95);
+
+      // ===== SHORT REWIND 2 -> 3 (27.70 - 28.22s) =====
+      tl.to("#opt2-banner", { opacity: 0, duration: 0.12 }, 27.68);
+      tl.to("#annot-o2-3v2", { opacity: 0, duration: 0.12 }, 27.68);
+      tl.to("#annot-o2-free", { opacity: 0, duration: 0.12 }, 27.68);
+      tl.to("#arrow-o2-drop", { opacity: 0, strokeDashoffset: 240, duration: 0.14 }, 27.68);
+      tl.to("#arrow-o2-gk1", { opacity: 0, strokeDashoffset: 180, duration: 0.14 }, 27.68);
+      tl.to("#arrow-o2-switch", { opacity: 0, strokeDashoffset: 460, duration: 0.14 }, 27.68);
+      tl.to("#rewind-overlay", { opacity: 1, duration: 0.12 }, 27.7);
+      tl.to("#pitch-camera", { scale: 1.0, x: 0, y: 0, duration: 0.4, ease: "power2.out" }, 27.72);
+
+      tl.to("#act-6",  { x: 247, y: 612, duration: 0.4, ease: "power2.inOut" }, 27.74);
+      tl.to("#act-4",  { x: 602, y: 605, duration: 0.4, ease: "power2.inOut" }, 27.74);
+      tl.to("#act-23", { x: 429, y: 425, duration: 0.4, ease: "power2.inOut" }, 27.74);
+      tl.to("#act-15", { x: 777, y: 315, duration: 0.4, ease: "power2.inOut" }, 27.74);
+      tl.to("#act-11", { x: 440, y: 122, duration: 0.4, ease: "power2.inOut" }, 27.74);
+      tl.to("#ball",   { attr: { transform: "translate(635, 725)" }, duration: 0.4, ease: "power2.inOut" }, 27.74);
+      tl.to("#ball-shadow", { attr: { transform: "translate(635, 734)" }, duration: 0.4, ease: "power2.inOut" }, 27.74);
+      tl.to("#rewind-overlay", { opacity: 0, duration: 0.14 }, 28.14);
+
+      // ===== ACT 6: OPCIÓN 3/3 — SALTAR AL 9 -> DESCARGA AL 5 -> BANDA LIBRE (28.20 - 32.78s) =====
+      tl.to("#phase-opt2", { opacity: 0, duration: 0.14 }, 27.95);
+      tl.to("#phase-opt3", { opacity: 1, duration: 0.18 }, 28.05);
+
+      tl.to("#opp-9",  { attr: { transform: "translate(590, 665)" }, duration: 0.7, ease: "power2.out" }, 28.5);
+      tl.to("#opp-m1", { attr: { transform: "translate(320, 620)" }, duration: 0.7, ease: "power2.out" }, 28.5);
+      tl.to("#opp-m2", { attr: { transform: "translate(545, 560)" }, duration: 0.7, ease: "power2.out" }, 28.5);
+      tl.to("#opp-w",  { attr: { transform: "translate(230, 515)" }, duration: 0.7, ease: "power2.out" }, 28.5);
+      tl.to("#annot-o3-back", { opacity: 1, duration: 0.25 }, 29.0);
+
+      tl.to("#pitch-camera", { scale: 1.14, x: 0, y: 80, duration: 0.85, ease: "power2.inOut" }, 29.6);
+      tl.fromTo("#kick-wave", { attr: { cx: 635, cy: 725, r: 14 }, opacity: 0.9 }, { attr: { r: 64 }, opacity: 0, duration: 0.4, immediateRender: false }, 29.65);
+      tl.to("#arrow-o3-long", { opacity: 1, strokeDashoffset: 0, duration: 0.65, ease: "power2.out" }, 29.65);
+      tl.to("#ball", { attr: { transform: "translate(488, 240)" }, duration: 0.75, ease: "power2.out" }, 29.72);
+      tl.to("#ball-shadow", { attr: { transform: "translate(488, 249)" }, duration: 0.75, ease: "power2.out" }, 29.72);
+
+      tl.to("#annot-o3-back", { opacity: 0, duration: 0.2 }, 30.7);
+      tl.to("#act-23", { x: 429, y: 270, duration: 0.75, ease: "power2.out" }, 30.8);
+      tl.to("#arrow-o3-layoff", { opacity: 1, strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 30.85);
+      tl.to("#ball", { attr: { transform: "translate(488, 378)" }, duration: 0.52, ease: "power2.out" }, 30.92);
+      tl.to("#ball-shadow", { attr: { transform: "translate(488, 387)" }, duration: 0.52, ease: "power2.out" }, 30.92);
+
+      tl.fromTo("#kick-wave", { attr: { cx: 488, cy: 378, r: 14 }, opacity: 0.9 }, { attr: { r: 62 }, opacity: 0, duration: 0.4, immediateRender: false }, 31.85);
+      tl.to("#arrow-o3-wide", { opacity: 1, strokeDashoffset: 0, duration: 0.48, ease: "power2.out" }, 31.85);
+      tl.to("#ball", { attr: { transform: "translate(808, 285)" }, duration: 0.58, ease: "power2.out" }, 31.92);
+      tl.to("#ball-shadow", { attr: { transform: "translate(808, 294)" }, duration: 0.58, ease: "power2.out" }, 31.92);
+      tl.to("#act-15", { x: 765, y: 168, duration: 0.7, ease: "power2.out" }, 31.92);
+      tl.fromTo("#opt3-banner", { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" }, 31.95);
+
+      // Exit board cleanly & bring big crisp HUD crest back!
+      tl.to("#scene-board", { opacity: 0, duration: 0.22, ease: "power2.in" }, 32.6);
+      tl.to("#hud-crest", { opacity: 1, duration: 0.22 }, 32.78);
+      tl.to("#hud-crest", { opacity: 0, duration: 0.2 }, 36.64);
+
+      // ===== ACT 7: REGLA DE ORO — 3 SALIDAS POSTER (32.80 - 36.65s) =====
+      tl.to("#scene-rule", { opacity: 1, duration: 0.24 }, 32.8);
+      tl.fromTo("#rule-ring", { scale: 0.65, opacity: 0 }, { scale: 1.08, opacity: 1, duration: 1.4, repeat: 2, yoyo: true, ease: "sine.inOut" }, 32.8);
+      tl.fromTo("#rule-bg-word", { y: 40, scale: 1.12, opacity: 0 }, { y: 0, scale: 1, opacity: 0.92, duration: 0.4, ease: "back.out(1.4)" }, 32.84);
+      tl.fromTo("#rule-hero", { y: 95, scale: 0.88, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.4)" }, 32.88);
+      tl.fromTo("#rule-card", { y: 45, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "back.out(1.3)" }, 33.05);
+      tl.to("#rule-hero", { scale: 1.04, y: -10, duration: 3.2, ease: "sine.inOut" }, 33.3);
+      tl.to("#scene-rule", { opacity: 0, duration: 0.2 }, 36.44);
+
+      // ===== ACT 8: OUTRO CTA (36.64 - 42.2s) =====
+      tl.to("#scene-outro", { opacity: 1, duration: 0.26 }, 36.64);
+      tl.fromTo("#outro-crest", { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 36.68);
+      tl.fromTo("#outro-hero-row", { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.3)" }, 36.85);
+      tl.to("#outro-avatar", { y: -10, duration: 1.3, repeat: 2, yoyo: true, ease: "sine.inOut" }, 37.25);
+      tl.fromTo("#outro-cta", { y: 38, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.3)" }, 37.02);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+      syncDeterministicFrame(0);
+    </script>
+  </body>
+</html>

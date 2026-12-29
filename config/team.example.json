@@ -1,0 +1,39 @@
+{
+  "club_name": "Atlético Barrio FC",
+  "series_name": "Escuela Fútbol 7",
+  "league": "Liga Fútbol 7 Nocturna",
+  "venue": "Cancha Central",
+  "city": "Tu Ciudad",
+  "language": "es",
+  "tts_voice": "es-CO-GonzaloNeural",
+  "tts_rate": "+18%",
+  "max_duration_seconds": 45,
+  "colors": {
+    "primary_deep": "#07194a",
+    "primary_mid": "#0e2e82",
+    "primary_bright": "#2d3191",
+    "accent": "#fff101",
+    "danger": "#eb1f24",
+    "white": "#ffffff"
+  },
+  "crest": {
+    "file": "assets/escudo-equipo.png",
+    "render_on_white_medal": true,
+    "hide_during_pitch_scenes": true
+  },
+  "roster": [
+    {"id": "gk1",  "name": "El Muro",      "number": "01", "role": "arquero"},
+    {"id": "cb1",  "name": "La Roca",      "number": "4",  "role": "defensa central"},
+    {"id": "cb2",  "name": "El Veterano",  "number": "6",  "role": "defensa central / volante 5"},
+    {"id": "dm5",  "name": "El Motor",     "number": "5",  "role": "volante 5 (conecta, nunca define)"},
+    {"id": "wb1",  "name": "El Capi",      "number": "15", "role": "lateral / banda"},
+    {"id": "wb2",  "name": "El Rayo",      "number": "20", "role": "volante lateral"},
+    {"id": "st9",  "name": "El Goleador",  "number": "9",  "role": "delantero (fija, descarga y define)"},
+    {"id": "ref0", "name": "El Profe",     "number": "00", "role": "árbitro / DT"}
+  ],
+  "social": {
+    "cta_default": "Compártelo con tu equipo antes del próximo partido",
+    "external_link_in_video": false,
+    "copy_link_example": "https://tu-equipo.example.com?de=instagram"
+  }
+}

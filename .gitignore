@@ -1,0 +1,23 @@
+# Rendered exports & raw media
+exports/
+*.mp4
+*.mov
+*.mkv
+raw/
+
+# Team-specific private config & local binary assets
+config/team.json
+voiceovers/
+assets/poses/*.png
+projects/*/assets/*.mp3
+projects/*/assets/*.png
+
+# HyperFrames build caches
+**/.hyperframes/
+node_modules/
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+.env
